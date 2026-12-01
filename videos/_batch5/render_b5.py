@@ -33,7 +33,11 @@ PERIOD = dict(skinny=4.0, softbod=4.0, hoodie=4.0, wallsit=5.0, heeldrop=5.0, tw
 _orig_load = R.load_sprites
 def load_sprites():
     _orig_load()
+    import re as _re0
+    _tl = open(f'{VD}/timeline.py').read()
+    _used = set(_re0.findall(r"(?:ex|inset)\([^'\n]*'(\w+)'", _tl)) if os.environ.get('ALLSPR') != '1' else None
     for nm, (rows, cols, mode, tgt) in NEW.items():
+        if _used is not None and nm not in _used: continue   # load only the poses this video uses (memory: Pool(2) OOM)
         d = f'{SPRDIR}/{nm}'
         if os.path.exists(f'{SPRDIR}/{nm}S/info.json'):
             dS = f'{SPRDIR}/{nm}S'; info = json.load(open(f'{dS}/info.json')); cwS, chS = info['canvas']

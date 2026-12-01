@@ -138,5 +138,8 @@ ex('thumbs2', S[33], DUR, x=620)
 img('xtree', S[33], DUR, 1650, 700, 300)
 chip('DAYS UNTIL CHRISTMAS?', w(33, 0.1), DUR, 1300, 300, 'on', 48, anchor='c')
 chip('SUBSCRIBE', w(33, 0.6), DUR, 1300, 440, 'check', 52, anchor='c')
+
+chip('RIGHT AFTER WAKING', w(11, 0.6), S[12], 1400, 720, 'check', 44, anchor='c')
+chip('HEART RATE UP', w(12, 0.6), S[13], 960, 300, 'check', 46, anchor='c')
 exec(open('/home/claude/fitnessanimator/videos/_batch10/fixloc.py').read())
 R.PUNCH[:] = PUNCH
