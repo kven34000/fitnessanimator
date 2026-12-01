@@ -224,5 +224,42 @@
    "09": "2026-12-11",
    "03": "2026-12-13"
   }
+ },
+ "batch10_2026-12-01": {
+  "_note": "Пакет 10-17 (2026-12-01). Всё Relax, 0 кредитов.",
+  "sheets": {
+   "skinny": "s7vJjwIl8e",
+   "softbod": "79QNUTrJAL",
+   "hoodie": "WD7pniUcXe",
+   "wallsit": "UPE4ggEwny",
+   "heeldrop": "vQYFhFna47",
+   "sideplank": "6A1GNM0iJO",
+   "twist": "ksolKGI16B",
+   "climber": "8a2f8hyIrU",
+   "curl": "O6HiOA0ynm",
+   "shrug": "gOfygYySXO",
+   "facepull": "vQYFv4fa47",
+   "props7": "9ZK29rENYZ",
+   "props8": "s7vJsqrl8e"
+  },
+  "masks": {
+   "wallsit": "yiqR6NHPW9",
+   "heeldrop": "rgIUl8Oxtc",
+   "sideplank": "p8Ntoc1ehw",
+   "twist": "LwhJwdKswO",
+   "climber": "dtihtnpXSL",
+   "curl": "3zxYnGKREY",
+   "shrug": "3zxYnE2REY",
+   "facepull": "Do9I86Npcl"
+  },
+  "bg": {
+   "xmas": "BhRa8mpoQR",
+   "garage": "Cq05ureEEy"
+  },
+  "refs": {
+   "10_body_types": "ZlSiWHOxeH0",
+   "11_back_not_growing": "ZkuDXTEaJNw",
+   "12_tendons": "NtHapXyiKlM"
+  }
  }
 }

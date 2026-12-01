@@ -34,7 +34,9 @@ PROPS_ = dict(cookie=('props2', 0), car=('props2', 1), can=('props2', 2), tank=(
               alarm=('props5', 0), phone=('props5', 1), bed=('props5', 2), card=('props5', 3), shaker=('props5', 4), steak=('props5', 5), wallet=('props5', 6), doorbar=('props5', 7),
               gripper=('props6', 0), mri=('props6', 1), spine=('props6', 2), box=('props6', 3), notebook=('props6', 4), dog=('props6', 5), vial=('props6', 6), moon=('props6', 7),
               dumbbells=('props', 0), barbell=('props', 1), band=('props', 2), kettlebell=('props', 3), cable=('props', 4), bench=('props', 5), scale=('props', 6), stepsbox=('props', 7),
-              planche=('skills', 0), muscleup=('skills', 1), handstand=('skills', 2), pushpose=('skills', 3), lsit=('skills', 4), onearm=('skills', 5), archer=('skills', 6), pistol=('skills', 7))
+              planche=('skills', 0), muscleup=('skills', 1), handstand=('skills', 2), pushpose=('skills', 3), lsit=('skills', 4), onearm=('skills', 5), archer=('skills', 6), pistol=('skills', 7),
+              beer=('props7', 0), pizza=('props7', 1), icebath=('props7', 2), pills=('props7', 3), gamepad=('props7', 4), energy=('props7', 5), water=('props7', 6), chickenrice=('props7', 7),
+              tendon=('props8', 0), xray=('props8', 1), steelcable=('props8', 2), xtree=('props8', 3), gift=('props8', 4), santa=('props8', 5), mirror=('props8', 6), hoodiefold=('props8', 7))
 def img(name, t0, t1, x, y, h, under=False, **kw):
     s, i = PROPS_[name]
     d = dict(k='img', t0=t0, t1=t1, path=f'{P2D_}/{s}/f{i}.png', x=x, y=y, h=h); d.update(kw)

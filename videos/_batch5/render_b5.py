@@ -22,11 +22,13 @@ NEW = dict(inclineB=(1, 1, 'w', 1580), kneepush=(4, 2, 'w', 1000), inclinepush=(
            fingers=(2, 4, 'h', 780), stop=(2, 4, 'h', 780), pray=(2, 4, 'h', 780), tired=(2, 4, 'h', 640),
            notepad=(2, 4, 'h', 560), lazy=(4, 2, 'w', 1000), weightdip=(2, 4, 'h', 780),
            rowbar=(2, 4, 'h', 820), sidepull=(2, 4, 'h', 880), benchpress=(2, 4, 'w', 900), facepalm=(2, 4, 'h', 780),
-           tools=(2, 4, 'h', 780), stretch=(2, 4, 'h', 820), thumbs2=(2, 4, 'h', 780), dumbbell=(2, 4, 'h', 780))
+           tools=(2, 4, 'h', 780), stretch=(2, 4, 'h', 820), thumbs2=(2, 4, 'h', 780), dumbbell=(2, 4, 'h', 780),
+           skinny=(2, 4, 'h', 780), softbod=(2, 4, 'h', 780), hoodie=(2, 4, 'h', 800), wallsit=(2, 4, 'h', 720), heeldrop=(2, 4, 'h', 820),
+           twist=(2, 4, 'h', 600), curl=(2, 4, 'h', 780), shrug=(2, 4, 'h', 780), facepull=(2, 4, 'h', 780), sideplank=(4, 2, 'w', 1050), climber=(4, 2, 'w', 1000))
 STATIC_SCALE = dict(pullup=0.95, fatbar=0.9)
 SHEETDIM = dict(row=(2400, 880), inclineB=(1840, 1088))
 SHEET_W, SHEET_H = 2400, 1792
-PERIOD = dict(inclineB=1.8, kneepush=1.8, inclinepush=1.8, birddog=4.0, superman=4.0, bridge=2.4, goodmorning=3.0, calfjj=2.4, lunge=2.6, wifi=4.0, hang=4.0, grip=4.0, morning=4.0, walk=1.15, walkphone=1.3, rails=1.4, cookie=4.0, fateat=4.0, tape=4.0, tanker=4.0, mailman=4.0, caveman=4.0, crawl=3.0, situp=2.4, plank=4.0, sore=4.0, hair=4.0, hero=4.0, legraise=3.0, tablerow=3.6, rowbar=2.4, sidepull=4.0, benchpress=3.0, facepalm=3.2, tools=4.0, stretch=4.0, thumbs2=3.2, dumbbell=2.6, fatrobe=4.0, fatbar=3.2, lab=4.0, wheel=4.0, heavysquat=2.6, latpull=2.4, shoulder=3.6, fingers=4.0, stop=3.2, pray=4.0, tired=3.2, notepad=4.0, lazy=4.0, weightdip=3.2, pullup=2.4, dips=3.2, decline=3.0, pushup=1.6, bulgarian=2.4, rdl=2.8, benchdip=1.8, pain=3.2, row=2.0)
+PERIOD = dict(skinny=4.0, softbod=4.0, hoodie=4.0, wallsit=5.0, heeldrop=5.0, twist=2.4, curl=2.8, shrug=2.6, facepull=2.8, sideplank=4.0, climber=1.0, inclineB=1.8, kneepush=1.8, inclinepush=1.8, birddog=4.0, superman=4.0, bridge=2.4, goodmorning=3.0, calfjj=2.4, lunge=2.6, wifi=4.0, hang=4.0, grip=4.0, morning=4.0, walk=1.15, walkphone=1.3, rails=1.4, cookie=4.0, fateat=4.0, tape=4.0, tanker=4.0, mailman=4.0, caveman=4.0, crawl=3.0, situp=2.4, plank=4.0, sore=4.0, hair=4.0, hero=4.0, legraise=3.0, tablerow=3.6, rowbar=2.4, sidepull=4.0, benchpress=3.0, facepalm=3.2, tools=4.0, stretch=4.0, thumbs2=3.2, dumbbell=2.6, fatrobe=4.0, fatbar=3.2, lab=4.0, wheel=4.0, heavysquat=2.6, latpull=2.4, shoulder=3.6, fingers=4.0, stop=3.2, pray=4.0, tired=3.2, notepad=4.0, lazy=4.0, weightdip=3.2, pullup=2.4, dips=3.2, decline=3.0, pushup=1.6, bulgarian=2.4, rdl=2.8, benchdip=1.8, pain=3.2, row=2.0)
 
 _orig_load = R.load_sprites
 def load_sprites():
@@ -76,7 +78,9 @@ def load_sprites():
 R.load_sprites = load_sprites
 
 # phase order for sheets whose 8 cells are not one clean loop (pushup: cells 4-6 face the other way)
-CYCLE = dict(pushup=[0, 1, 2, 3, 3, 2, 1, 0], birddog=[0, 2, 4, 6, 6, 6, 4, 2], inclineB=[0, 1, 2, 3, 3, 2, 1, 0])
+CYCLE = dict(pushup=[0, 1, 2, 3, 3, 2, 1, 0], birddog=[0, 2, 4, 6, 6, 6, 4, 2], inclineB=[0, 1, 2, 3, 3, 2, 1, 0],
+             climber=[0, 2, 4, 6, 1, 3, 5, 7], sideplank=[0, 2, 4, 6, 1, 1, 6, 4], shrug=[7, 6, 5, 4, 4, 5, 6, 7], facepull=[0, 1, 2, 3, 4, 5, 6, 0],
+             wallsit=[3, 4, 5, 6, 6, 5, 4, 3], heeldrop=[1, 2, 3, 4, 5, 5, 6, 7])
 REG = dict(hang='top', pullup='top', fatbar='top', sidepull='bottom', latpull='all', rowbar='bottom', row='bottom')
 def register(nm, frs, q=4):
     # align every frame to frame 0 by correlating a stable band (feet/equipment) of the alpha masks
@@ -371,7 +375,7 @@ R.frame_for = frame_for2
 _orig_init = R.init
 def init2():
     _orig_init()
-    for n in ('kitchen', 'gym', 'parking', 'stairs', 'street_am', 'street_pm', 'cave', 'lab', 'elevator', 'bedroom', 'calipark', 'park', 'home', 'office', 'roof'):
+    for n in ('kitchen', 'gym', 'parking', 'stairs', 'street_am', 'street_pm', 'cave', 'lab', 'elevator', 'bedroom', 'calipark', 'park', 'home', 'office', 'roof', 'xmas', 'garage'):
         im = Image.open(f'{P2D}/bg/{n}.png').convert('RGB').resize((R.WD, R.HT), Image.LANCZOS)
         a_ = np.array(im).astype(np.float32) * 0.55; a_[..., 0] = a_[..., 0] * 1.1 + 8
         R.LOCS[n] = Image.fromarray(a_.clip(0, 255).astype(np.uint8)).convert('RGBA')
