@@ -188,6 +188,38 @@
    "art": "ksXQjLK16B",
    "ref": "Xm60eCaBfo",
    "yt_ref": "cwl9BQRNDVg"
+  },
+  "10": {
+   "art": "CqVSDZ2EEy",
+   "note": "prompt-only, no ref"
+  },
+  "11": {
+   "art": "xSh3Ce8jfW",
+   "note": "prompt-only, no ref"
+  },
+  "12": {
+   "art": "lJCAFyXgv9",
+   "note": "prompt-only, no ref"
+  },
+  "13": {
+   "art": "ovAkYT9829",
+   "note": "prompt-only, no ref"
+  },
+  "14": {
+   "art": "9Z1DsndNYZ",
+   "note": "prompt-only, no ref"
+  },
+  "15": {
+   "art": "Td4E3OuVNR",
+   "note": "prompt-only, no ref"
+  },
+  "16": {
+   "art": "ksINaqz16B",
+   "note": "prompt-only, no ref"
+  },
+  "17": {
+   "art": "IfzrTb0tvE",
+   "note": "prompt-only, no ref"
   }
  },
  "channel_neonfit": {
@@ -260,6 +292,29 @@
    "10_body_types": "ZlSiWHOxeH0",
    "11_back_not_growing": "ZkuDXTEaJNw",
    "12_tendons": "NtHapXyiKlM"
+  },
+  "vo_en": {
+   "10": "gOEGc1TSXO",
+   "11": "tCnxSPtmZJ",
+   "12": "MBNQKSJDCm",
+   "13": "9Z1D8RqNYZ",
+   "14": "ksINAsk16B",
+   "15": "XmZ5Ln3Bfo",
+   "16": "VX9uKAjMMU",
+   "17": "xSh3nqZjfW",
+   "_credits": 6020,
+   "_voice": "1472 Alistair Ashford, eleven_v4, stability 0.3, tags"
+  },
+  "youtube": {
+   "16": "cGGzIyniECY",
+   "13": "ubC2yrRL6J8",
+   "15": "0YMHnQWUkoI",
+   "14": "OjcUfDunPcQ",
+   "17": "sKtR2Mt0sLE",
+   "12": "sNgh9LZSfl4",
+   "10": "7rbRxTSTrOg",
+   "11": "0Ch612QeXso",
+   "_schedule": "15,17,19,21,23,25,27,29 Dec 2026 17:00 NY"
   }
  }
 }

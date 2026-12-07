@@ -83,7 +83,7 @@ R.load_sprites = load_sprites
 
 # phase order for sheets whose 8 cells are not one clean loop (pushup: cells 4-6 face the other way)
 CYCLE = dict(pushup=[0, 1, 2, 3, 3, 2, 1, 0], birddog=[0, 2, 4, 6, 6, 6, 4, 2], inclineB=[0, 1, 2, 3, 3, 2, 1, 0],
-             climber=[0, 2, 4, 6, 1, 3, 5, 7], sideplank=[0, 2, 4, 6, 1, 1, 6, 4], shrug=[7, 6, 5, 4, 4, 5, 6, 7], facepull=[0, 1, 2, 3, 4, 5, 6, 0],
+             climber=[0, 2, 4, 2, 0, 3, 5, 3], sideplank=[0, 2, 4, 6, 1, 1, 6, 4], shrug=[7, 6, 5, 4, 4, 5, 6, 7], facepull=[0, 1, 2, 3, 4, 5, 6, 0],
              wallsit=[3, 4, 5, 6, 6, 5, 4, 3], heeldrop=[1, 2, 3, 4, 5, 5, 6, 7])
 REG = dict(hang='top', pullup='top', fatbar='top', sidepull='bottom', latpull='all', rowbar='bottom', row='bottom')
 def register(nm, frs, q=4):

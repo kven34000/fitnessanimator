@@ -702,7 +702,7 @@ def render(fi):
             paste_scaled(fr, im, x + (im.width * (0.5 - ax)) * (1 - s) * 0, y, s, al, ax=ax, ay=0.5)
             if e['style'] == 'strike':
                 p = clamp((a - 0.45) / 0.25)
-                draw_strike(fr, x + 22, y - im.height / 2 + 22, im.width - 44, im.height - 44, p)
+                draw_strike(fr, x - im.width * ax + 22, y - im.height / 2 + 22, im.width - 44, im.height - 44, p)  # centre-anchored chips too
         elif k == 'title':
             a = t - e['t0']
             txt = e['text']

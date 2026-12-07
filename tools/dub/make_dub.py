@@ -12,7 +12,7 @@ lang, key, out, total = sys.argv[1], sys.argv[2], sys.argv[3], float(sys.argv[4]
 wj = sys.argv[5] if len(sys.argv) > 5 else None
 VOICE = dict(es='es_ES-davefx-medium', fr='fr_FR-tom-medium', ar='ar_JO-kareem-medium')[lang]
 TR = {}
-for f in (f'{ROOT}/tools/dub/{lang}_b5.py', f'{ROOT}/tools/dub/{lang}_old.py'):
+for f in (f'{ROOT}/tools/dub/{lang}_b5.py', f'{ROOT}/tools/dub/{lang}_b10.py', f'{ROOT}/tools/dub/{lang}_old.py'):
     if os.path.exists(f):
         g = {}; exec(open(f).read(), g); TR.update(g['D'])
 if lang == 'es':
