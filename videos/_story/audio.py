@@ -99,6 +99,7 @@ def section(a, b, bpm, prg, style):
     while t < b - .05:
         root, ch = prg[n % 4]; L = min(bar, b - t); last = b - t <= bar + .05
         if style == 'mystery':
+            [play(hat(.45), t + (i + .5) * bt, 1, .1) for i in range(int(L / bt + .01))]; [play(bass(root - 12, bt * .4, .10), t + i * bt / 2, 1, .05) for i in range(int(L / (bt / 2) + .01))]
             play(pad([root, *ch], L, .13, 700), t, 1, .6); [play(pluck(ch[i % 3] + 12, .8, .10), t + i * bt / 2, 1, .7) for i in range(int(L / (bt / 2)))]
             [play(kick(.42), t + i * bt * 2, 1, .1) for i in range(int(L / (bt * 2) + .01))]; play(bass(root - 12, L, .16), t, 1, .05)
         if style == 'warm':
@@ -107,8 +108,9 @@ def section(a, b, bpm, prg, style):
             if n % 8 >= 2: [play(piano(m, 1.6, .10), t + i * bt, 1, .6) for i, m in enumerate(mel) if m and i * bt < L]
             play(bass(root - 12, min(L, bt * 1.8), .15), t, 1, .05); 
             if L > bt * 2.5: play(bass(root - 12, bt * 1.4, .13), t + 2 * bt, 1, .05)
-            if n >= 2:
-                for i in range(int(L / bt + .01)): play(kick(.30) if i % 2 == 0 else snare(.22), t + i * bt, 1, .15); play(hat(.5), t + i * bt + bt / 2, 1, .1)
+            if n % 8 >= 4: [play(hat(.35), t + (i + .5) * bt / 2, 1, .1) for i in range(int(L / (bt / 2) + .01))]; [play(bass(root - (0 if i % 2 else 12), bt * .4, .12), t + i * bt / 2, 1, .05) for i in range(int(L / (bt / 2) + .01))]
+            if n >= 1:
+                for i in range(int(L / bt + .01)): play(kick(.42) if i % 2 == 0 else snare(.34), t + i * bt, 1, .15); play(hat(.5), t + i * bt + bt / 2, 1, .1)
         if style == 'sad':
             play(pad([root, *ch], L, .10, 800), t, 1, .8); seq = [root + 12, ch[1], ch[2], ch[0] + 12, ch[2], ch[1]]
             [play(piano(m, 3, .20 - .015 * i), t + i * bt * 2 / 3, 1, .8) for i, m in enumerate(seq) if i * bt * 2 / 3 < L]
@@ -132,22 +134,22 @@ def section(a, b, bpm, prg, style):
 br = at(3, 'breaks'); lift = at(54, 'leave') - .1
 def fit(a, b, bars, lo=1): return bars * 4 * 60 / (b - a)
 section(0, br, 60 * 4 * 3 / br if 60 * 4 * 3 / br > 60 else 60 * 4 * 6 / br, PRG, 'mystery')
-section(br + 1.6, T(6), 92, PRG, 'mystery')
-section(T(6), T(35), 96, WAR, 'warm')
-section(T(35), T(37), 76, PRG, 'sad'); section(T(39), T(44), 66, PRG, 'sad')
-section(T(44), at(46, 'hits'), 104, PRG, 'build'); play(pad([57, 64, 69, 76], T(49) - T(47), .12, 2600), T(47), 1, 1.); section(T(49), T(52), 112, PRG, 'build')
-bp_ = 4 * 60 * 4 / (T(55) - lift) ; section(lift, T(55) + .1, 100, WAR, 'epic'); 
-play(pad([45, 57, 64], T(57) - T(55), .08, 700), T(55), 1, 1.); section(T(57), T(65) - .2, 70, WAR, 'love'); section(T(65), S.DUR - 2.4, 100, WAR, 'up'); play(piano(72, 4, .2), S.DUR - 2.4, 1, 1.); play(piano(64, 4, .16), S.DUR - 2.4, 1, 1.); play(piano(48, 4, .2), S.DUR - 2.4, 1, 1.)
+section(br + 1.2, T(6), 116, PRG, 'mystery')
+section(T(6), T(35), 118, WAR, 'warm')
+section(T(35), T(37), 96, PRG, 'sad'); section(T(39), T(44), 78, PRG, 'sad')
+section(T(44), at(46, 'hits'), 126, PRG, 'build'); play(pad([57, 64, 69, 76], T(49) - T(47), .12, 2600), T(47), 1, 1.); section(T(49), T(52), 132, PRG, 'build')
+bp_ = 4 * 60 * 4 / (T(55) - lift) ; section(lift, T(55) + .1, 122, WAR, 'epic'); 
+play(pad([45, 57, 64], T(57) - T(55), .08, 700), T(55), 1, 1.); section(T(57), T(65) - .2, 82, WAR, 'love'); section(T(65), S.DUR - 2.4, 124, WAR, 'up'); play(piano(72, 4, .2), S.DUR - 2.4, 1, 1.); play(piano(64, 4, .16), S.DUR - 2.4, 1, 1.); play(piano(48, 4, .2), S.DUR - 2.4, 1, 1.)
 t = ts(2.4); ir = nz(2.4) * np.exp(-t * 2.6); ir = lp(ir, 5200); ir /= np.sqrt((ir ** 2).sum()); rv = fftconvolve(wet, ir)[:N]; music = hp(dry + .8 * rv, 32)
 # ---------- voice + duck ----------
 v, sr = sf.read(f'{VD}/vo/vo.wav'); v = np.interp(np.arange(int(len(v) * SR / sr)) * sr / SR, np.arange(len(v)), v); v = hp(v, 75); v = v + .22 * bp(v, 2600, 7000); V = np.zeros(N); V[:len(v)] = v[:N]
 def comp(x, th=.22, r=3.): e = np.sqrt(np.maximum(lp(x ** 2, 14, 1), 1e-9)); g = np.where(e > th, (th + (e - th) / r) / e, 1.); return x * g
-V = norm(comp(V), .95)
+V = comp(V / (np.sqrt(np.mean(V[np.abs(V) > .02] ** 2)) + 1e-9) * .2); V = V / np.sqrt(np.mean(V[np.abs(V) > .02] ** 2)) * .24; V = np.tanh(V / .85) * .85   # loudness by level, not by the highest peak
 e = np.repeat([np.sqrt(np.mean(V[i:i + 1024] ** 2)) for i in range(0, N, 1024)], 1024)[:N]; act = np.clip(e / .05, 0, 1); act = lp(np.maximum.reduce([act, np.roll(act, 4000), np.roll(act, -3000)]), 3, 1).clip(0, 1)
 mus = norm(music, .8) * (.62 - .34 * act); fxx = fx * (.62 - .16 * act); rv2 = fftconvolve(fx, ir)[:N] * .10
-mix = V * .88 + mus * 1.12 + fxx * .8 + rv2; w = .5 * 44100 / 1000
+mix = V * .88 + mus * 1.6 + fxx * .9 + rv2; w = .5 * 44100 / 1000
 L = mix + .18 * np.roll(rv, 380) * .3; Rr = mix + .18 * np.roll(rv, -380) * .3; st = np.stack([L, Rr], 1); st = np.tanh(st / np.abs(st).max() * 1.25)
 n = int(S.DUR * SR); st = st[:n]; f = int(.8 * SR); st[-f:] *= np.linspace(1, 0, f)[:, None]
 sf.write(OUT + '.raw.wav', st * .8, SR, subtype='PCM_16')
 subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', OUT + '.raw.wav', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=9', '-ar', '48000', OUT], check=True); os.remove(OUT + '.raw.wav')
-for nm, x in (('voice', V * .88), ('music', mus * 1.12), ('fx', fxx * .8)): print(nm, round(20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9), 1), 'dB rms')
+for nm, x in (('voice', V * .88), ('music', mus * 1.6), ('fx', fxx * .8)): print(nm, round(20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9), 1), 'dB rms')

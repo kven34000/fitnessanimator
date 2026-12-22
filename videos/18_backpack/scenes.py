@@ -11,7 +11,7 @@ K.REFH.update(crowdgasp=514, boycheer=848)
 K.REFH.update(teenrun=850, crowd=850, props9=1000, misc18=1000, armwrestle=1000, props5=1000, props6=1000, adult=860, lift=890, teen=850, boy=850, gplift=841, driverlift=640, gpwrite=843, gpsew=1010, gpheart=863, adultsnap=867, adultread=872, adulttalk=873, adultjump=850, boyshrug=853, teenthrow=835, teenshout=843, teenshrug=845, teenrun2=850)
 TW2 = [0, 1, 2, 2, 8, 5, 6, 7]; AW2 = [0, 1, 2, 2, 3, 3, 6, 7]; AW3 = [0, 5, 2, 3, 4, 5, 6, 7]
 def loop(t0, t1, frames, dt): return [(t0 + j * dt, frames[j % len(frames)]) for j in range(int((t1 - t0) / dt) + 1)]
-SG = VA.SG; WORDS = VA.WORDS; NP = len(SG); TAIL = 9.0; DUR = SG[-1][1] + TAIL
+SG = VA.SG; WORDS = VA.WORDS; NP = len(SG); TAIL = 6.5; DUR = SG[-1][1] + TAIL
 T = lambda i: 0.0 if i == 0 else (SG[i][0] - 0.12 if i < NP else DUR)
 E_ = lambda i: SG[i][1]
 _nm = lambda s: re.sub(r"[^a-z0-9']", '', s.lower())
@@ -140,7 +140,7 @@ sfx(_cr - .3, 'riser', .8); sfx(at(4, 'car') + .1, 'boom', 1.3)
 def s5(c, t):
     u = U(t, T(5), T(6)); c.move(u, (960, 540, 1.1), (830, 430, 1.7)); c.bg('kitchennight', dark=.3); c.glow(960, 250, 700, (255, 200, 110), .3)
     c.spr('grandpa', 4, 900, G, 820, tint=(.05, .05, .09)); hx, hy = 725, 370; c.glow(hx, hy, 70 + 8 * math.sin(t * 6), (255, 255, 255), .75); c.fr(sheet('props9').fr[1], hx, hy + 12, .22)
-    c.text('WHO?', 1330, 330, 170, at(5, 'who'), None, col=RED, world=False); c.text('WHY?', 1390, 530, 170, at(5, 'why'), None, col=YEL, world=False)
+    c.text('WHO?', 1450, 330, 170, at(5, 'who'), None, col=RED, world=False); c.text('WHY?', 1480, 530, 170, at(5, 'why'), None, col=YEL, world=False)
 sfx(T(5), 'low', .9)
 # ================= B. DAY ONE =================
 _t1 = at(6, 'lost')
@@ -174,7 +174,6 @@ def s9(c, t):
 steps(at(9, 'walk'), T(10), .32, .4)
 @scene(10, 11, 'cut')
 def s10(c, t):
-    if t < at(10, 'secret') - .55: c.move(U(t, T(10), T(11)), (960, 560, 1.35), (960, 560, 1.7)); c.bg('kitchennight', dark=.1); c.tint = (.9, .8, .7); c.act('gpsew', loop(T(10), T(11), [1, 2, 3, 4], .3), 960, G, 900); return
     q = at(10, 'secret'); c.move(U(t, T(10), T(11)), (960, 520, 1.05), (960, 700, 1.75)); c.bg('town', blur=18, dark=.35); f = sheet('props9').fr[0]
     c.glow(960, 560, 700, (255, 120, 90), .28); c.shadow(960, 1000, 640); c.fr(f, 960, 1010, 1.25)
     if t > q:
@@ -462,7 +461,7 @@ sfx(at(47, 'light'), 'reveal', 1.0)
 _jp = at(48, 'jump') - .05
 @scene(48, 49, 'cut')
 def s48(c, t):
-    ld = E_(48) + .02
+    ld = E_(48) - .42
     if t < _jp:
         u = U(t, T(48), _jp); c.scroll('ditch', 300 + 900 * out3(u), y0=.4) if False else None; c.move(u, (820, 580, 1.1), (1040, 580, 1.1)); c.bg('ditch'); c.tint = SUNSET; s0_, s1_ = T(48) + .45, _jp - .75; q = U(t, s0_, s1_); x = lerp(480, 1240, q)
         c.act('adultjump', [(T(48), 0), (s0_ - .2, 1), (s0_, 2), (lerp(s0_, s1_, .35), 4), (lerp(s0_, s1_, .72), 5), (s1_, 6), (s1_ + .3, 7), (_jp - .2, 1)], x, G - 10 - 210 * math.sin(q * math.pi), 660); c.dust(s1_, x, G - 10, 14, 80, .5)
@@ -470,7 +469,7 @@ def s48(c, t):
         q = U(t, _jp, ld); c.shake(ld, 34, .5); yy = 1900 * q * (1 - q) * 1.0; c.cam(960, 540, 1.0); vy = max(0, yy - 330); c.oy += vy * .55; c.bg('ditch' if True else ''); c.tint = SUNSET
         if t < ld: c.act('adultjump', [(_jp, 2), (lerp(_jp, ld, .3), 4), (lerp(_jp, ld, .66), 5)], 960, G - yy, 700); c.text('?!', 1330, 260, 190, _jp + .25, None, col=YEL)
         else: c.act('adultjump', [(ld, 6), (ld + .5, 7)], 960, G + 10, 720); c.dust(ld, 960, G, 34, 190, .9)
-sfx(T(48) + .45, 'whoosh', .7); sfx(_jp - .75, 'thud', .8); sfx(_jp, 'whoosh', 1.1); sfx(E_(48) + .02, 'boom', .9)
+sfx(T(48) + .45, 'whoosh', .7); sfx(_jp - .75, 'thud', .8); sfx(_jp, 'whoosh', 1.1); sfx(E_(48) - .42, 'boom', .9)
 @scene(49, 50, 'cut')
 def s49(c, t): q = at(49, 'scream') - .1; c.shake(q, 20, .7); c.move(U(t, T(49), T(50)), (960, 470, 1.3), (960, 400, 1.7)); c.bg('ditch', blur=5); c.tint = SUNSET; c.spr('crowd', 5, 960, G + 60, 860); c.text('HELP!', 1430, 320, 190, q, None, col=RED, anim='slam', rot=6 + 2 * math.sin(t * 40))
 sfx(at(49, 'scream') - .1, 'scream', .55)
@@ -501,7 +500,7 @@ def liftshot(c, t, u, x=560, dog=True):
 @scene(52, 53)
 def s52(c, t): c.move(U(t, T(52), T(53)), (960, 600, 1.2), (940, 600, 1.42)); c.tremble(4.5); liftshot(c, t, .2 + .05 * math.sin(t * 9)); c.radial(780, 620, .1, 40, 640)
 sfx(T(52), 'strain', 1.0); sfx(T(52), 'riser2', 1.0)
-_fl = [at(53, "they've") + .1, at(53, 'ready') , at(53, 'three') , at(53, 'fifty') - .1]
+_f0 = at(53, "they've") + .1; _fl = [lerp(_f0, T(54), k / 4) for k in range(4)]   # four equal clips, none shorter than ~0.9 s
 @scene(53, 54)
 def s53(c, t):
     if t < _fl[0]: c.pan = 0; c.cam(800, 760, 1.9); c.tremble(5); liftshot(c, t, .22); muscle(c, 660, G - 95, 800, 'legs', T(53)); return
@@ -626,6 +625,12 @@ sfx(at(72, "what's"), 'pop', .8); sfx(_sb, 'pop', 1.0); sfx(at(72, 'feel') - .1,
 
 # ---------- frame ----------
 SC.sort(key=lambda s: s[0]); CH = chunk(WORDS)
+def _push(a, b):
+    """long shots get one quick push-in on the start of a sentence near their middle, then hold it"""
+    if b - a < 2.6: return 1e9
+    c = [WORDS[k + 1][1] - .05 for k in range(len(WORDS) - 1) if WORDS[k][0][-1] in '.,?!:' and a + .9 < WORDS[k + 1][1] < b - .8]
+    return min(c, key=lambda q: abs(q - (a + b) / 2)) if c else 1e9
+PUSH = [_push(s[0], SC[k + 1][0] if k + 1 < len(SC) else DUR) for k, s in enumerate(SC)]
 # walking scenes: name -> (seconds per two steps, background speed px/s, stop time or None, where in the scene the background sits in its own place 0..1)
 _u = lambda a, b, k: lerp(T(a), T(b), k)
 WALKS = dict(s0=(.84, 300, None, .5), s2=(.8, 200, at(2, 'school') - .25, 1), s9=(.64, 330, None, .5), s12=(.72, 360, None, .5), s16=(.72, 500, None, .5), s18=(.8, 326, None, .5), s19=(.76, 0, None, .5), s21=(.68, 500, None, .5), s22=(.8, 640, None, .5), s23=(.8, 0, None, .5),
@@ -633,7 +638,8 @@ WALKS = dict(s0=(.84, 300, None, .5), s2=(.8, 200, at(2, 'school') - .25, 1), s9
 def draw(c, t):
     i = max(k for k, s in enumerate(SC) if t >= s[0] - 1e-6); a, b, fn, w = SC[i]
     if fn.__name__ in WALKS: cy, v, st, f = WALKS[fn.__name__]; c.cyc = cy; c.pan = v * (min(t, st or b) - lerp(a, st or b, f))
-    fn(c, t); c.pan = 0.
+    c.zk = 1 + .075 * math.exp(-(t - a) * 7) + (.065 * out3((t - PUSH[i]) / .22) if t >= PUSH[i] else 0)
+    fn(c, t); c.pan = 0.; c.zk = 1.
     c.z = 1; c.ox = c.oy = 0; c.tint = (1., 1., 1.)
     if w == 'whip' and t < a + .2:
         k = 1 - (t - a) / .2; n = int(180 * k) | 1; c.cv[:] = cv2.blur(c.cv, (n, 1)); c.flash(a, .12, a=.25)

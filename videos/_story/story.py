@@ -90,10 +90,10 @@ def _soft(w, h, col=(0, 0, 0), a=150, blur=0.18):
 _shadow = None
 
 class Ctx:
-    def __init__(s): s.cv = np.zeros((H, W, 3), np.uint8); s.tint = (1., 1., 1.); s.pan = 0.; s.cyc = None
-    def begin(s, t): s.t = t; s.pan = 0.; s.cyc = None; s.cx, s.cy, s.z = 960., 540., 1.; s.ox = s.oy = 0.; s.tint = (1., 1., 1.); s.rot = 0.
+    def __init__(s): s.cv = np.zeros((H, W, 3), np.uint8); s.tint = (1., 1., 1.); s.pan = 0.; s.cyc = None; s.zk = 1.
+    def begin(s, t): s.t = t; s.pan = 0.; s.cyc = None; s.zk = 1.; s.cx, s.cy, s.z = 960., 540., 1.; s.ox = s.oy = 0.; s.tint = (1., 1., 1.); s.rot = 0.
     def cam(s, cx, cy, z):
-        s.z = z; hw, hh = W / 2 / z, H / 2 / z
+        z *= s.zk; s.z = z; hw, hh = W / 2 / z, H / 2 / z
         s.cx = clamp(cx, hw, W - hw) if z >= 1 else 960; s.cy = clamp(cy, hh, H - hh) if z >= 1 else 540
     def move(s, u, a, b): u = ease(u); s.cam(lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u))
     def shake(s, t0, amp=16, d=0.45):
@@ -157,8 +157,8 @@ class Ctx:
     def act(s, n, seq, x, y, h, amp=.006, sp=2.2, snap=.035, **k):
         """pose sequence [(time, frame), ...]: the last pose whose time has come, with a small settle after every change"""
         i, t0 = seq[0][1], seq[0][0]
-        for a, f in seq:
-            if s.t >= a: i, t0 = f, a
+        for j, (a, f) in enumerate(seq):   # a pose that would live less than 3 frames is skipped: it reads as a stray frame
+            if s.t >= a and (j + 1 == len(seq) or seq[j + 1][0] - a >= .095): i, t0 = f, a
         q = snap * math.exp(-max(0, s.t - t0) * 16) if t0 != seq[0][0] else 0; b = amp * math.sin(s.t * sp); s.spr(n, i, x, y, h, **{**dict(sy=1 + b - q, sx=1 - .6 * b + .6 * q), **k}); return i
     def breathe(s, amp=0.008, sp=2.6): return dict(sy=1 + amp * math.sin(s.t * sp), sx=1 - amp * 0.6 * math.sin(s.t * sp))
     # --- light / fx ---
