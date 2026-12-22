@@ -13,7 +13,8 @@ CAST = {
  64: [('N', "And he says:"), ('G', "If I told you it was eighty pounds, you would never have put it on.")],
 }
 REF = dict(N='am_fenrir', G='am_onyx', H='am_puck', D='am_adam')
-TEMPO = dict(N=1.10, G=1.02, H=1.06, D=1.10)          # speed-up without changing the pitch
+RECORDED = True                                          # narrator = Alistair Ashford (Magnific), one recording
+TEMPO = dict(N=1.09, G=1.02, H=1.06, D=1.10)          # speed-up without changing the pitch
 SLOW = {4: .97, 42: .92, 41: .96, 47: .95, 52: .96, 56: .97}   # emotional phrases, multiplier
 GAP = 0.16                                              # pause after a phrase
 PAUSE = {0: .28, 4: .32, 5: .45, 11: .4, 17: .4, 23: .4, 26: .4, 27: .35, 29: .45, 34: .45, 37: .4, 38: .4, 40: .35, 41: .45, 42: .5, 43: .5, 46: .4, 48: .3, 49: .25, 53: .3, 54: .5, 55: .4, 56: .55,

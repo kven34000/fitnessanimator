@@ -32,6 +32,8 @@ else:
         return np.percentile(r, 90) - np.percentile(r, 10) if len(r) > 8 else 0
     best = {}
     for i, j, sp, s in PARTS:
+        rec = f'{TK}/{i:02d}_{j}_N.wav'   # recorded narrator (split_narrator.py) wins over the free takes
+        if sp == 'N' and os.path.exists(rec) and C.get('RECORDED'): best[i, j] = (1, 'N', 1, '', trim(sf.read(rec)[0])); continue
         c = []
         for k in range(9):
             if not os.path.exists(f(i, j, k)): break

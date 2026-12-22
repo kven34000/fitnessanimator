@@ -374,6 +374,13 @@
    "sidesnow": "p8AyESuehw",
    "sidetown": "MBZJfbADCm",
    "sidehill": "1lfdP9lr4r"
+  },
+  "narrator_v4": {
+   "creation": "KLvdLjakqp",
+   "voice": "Alistair Ashford (1472)",
+   "model": "eleven_v4",
+   "stability": 0.3,
+   "credits": 986
   }
  }
 }
