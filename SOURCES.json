@@ -389,7 +389,40 @@
   "19_resolution": {
    "creation": "Xmn6iKQBfo",
    "credits": 906
-  }
+  },
+  "20_dog_race": {
+   "creation": "vQDnY28a47",
+   "credits": 924
+  },
+  "22_floor_100": {
+   "creation": "BhY3TL0oQR",
+   "credits": 904
+  },
+  "23_future_self": {
+   "creation": "u5BTC78QLD",
+   "credits": 786
+  },
+  "24_one_more_pushup": {
+   "creation": "u5BVbXLQLD",
+   "credits": 918
+  },
+  "26_brother": {
+   "creation": "gOqfidXSXO",
+   "credits": 950
+  },
+  "27_bully": {
+   "creation": "MBZ4qRvDCm",
+   "credits": 918
+  },
+  "25_birthday_letters": {
+   "creation": "fHecwpMCDY",
+   "credits": 868
+  },
+  "21_beat_dad": {
+   "creation": "rgCIZC0xtc",
+   "credits": 996
+  },
+  "total": 8170
  },
  "art_19_27_relax_free": {
   "dog20act": "1lfo4T2r4r",
@@ -533,6 +566,29 @@
   "t15act": "4RLbaJm9Aa",
   "o23hero": "ksaBVGY16B",
   "girl23": "rgC8DV8xtc",
-  "props23": "fHeWZnJCDY"
+  "props23": "fHeWZnJCDY",
+  "y20walk": "ksaBaLQ16B",
+  "f20walk": "huMzMqDvqL",
+  "props20b": "9Zs5SK2NYZ",
+  "o23squat": "w4KESoc7EI",
+  "y23sq2": "1lfoKehr4r",
+  "aw23": "gOqasCmSXO",
+  "y23lift": "fHeWve5CDY",
+  "y23bed": "LwQhUDUswO",
+  "p24bed": "0eiOpntTfW",
+  "s24b": "Do29oeLpcl",
+  "l26crawl2": "aFpW1VAfSh",
+  "c26fall": "VXRPh2VMMU",
+  "c26rest": "s7FvNrZl8e",
+  "sidepath26": "w4KuzTL7EI",
+  "sidestream26": "KLvBPnjkqp",
+  "hill26": "ksao4oU16B",
+  "porch26": "Cqd0lpAEEy",
+  "class26": "yixqclKPW9",
+  "room26": "rgCINKmxtc",
+  "h26bags": "s7FvGWSl8e",
+  "c26rest1": "iGSrBCn3uK",
+  "l26class": "EbXT7GiuuO",
+  "t26teach": "huMnlGMvqL"
  }
 }

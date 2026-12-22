@@ -141,7 +141,7 @@ def n17(c, t):
 rsteps(T(17), at(17, 'you', 1), .6); sfx(at(17, 'champion'), 'crowd:1.4', .9)
 @scene(18, 19, 'cut')
 def n18(c, t):
-    q, q2 = at(18, 'he') - .1, at(18, "he's") - .1; c.move(U(t, T(18), T(19)), (1150, 660, 1.3), (1150, 740, 1.7)); c.bg('oak20'); c.tint = WARM; c.act('dog20act', [(T(18), 0), (q, 4), (q2, 0), (q2 + .5, 2)], 1230, G, 420); (pic(c, 'props20', 0, 960, G + 5, 90) if t > q2 else None); c.text('ALREADY\nHERE', 440, 280, 110, at(18, 'already') - .1, q, col=YEL); c.text('YOUR BACON?', 480, 260, 110, q2, None, col=RED)
+    q, q2 = at(18, 'he') - .1, at(18, "he's") - .1; c.move(U(t, T(18), T(19)), (1150, 660, 1.3), (1150, 740, 1.7)); c.bg('oak20'); c.tint = WARM; c.act('dog20act', [(T(18), 0), (q, 4), (q2, 0), (q2 + .5, 2)], 1230, G, 420); (pic(c, 'props20', 0, 990, G - 80, 80) if t > q2 else None); c.text('ALREADY\nHERE', 440, 280, 110, at(18, 'already') - .1, q, col=YEL); c.text('YOUR BACON?', 480, 260, 110, q2, None, col=RED)
 sfx(at(18, 'already'), 'pop', .8); sfx(at(18, "he's"), 'pop', .8)
 @scene(19, 20, 'cut', walk=(.62, 900, at(19, 'you') - .1, .5))
 def n19(c, t):
@@ -230,7 +230,7 @@ sfx(T(30), 'low', 1.)
 def z31(c, t):
     q = at(31, 'and') - .1; u = U(t, T(31), T(32)); SD = (.84, .86, .96)
     if t < q: c.cam(960, 600, lerp(1.0, 1.15, u)); c.bg('sidepark', tint=SD); c.tint = SD; dogold(c, lerp(250, 700, u), G - 60, 170, .8); c.text('FAR BEHIND', 1300, 240, 110, at(31, 'far') - .1, at(31, "he's", 1) - .1)
-    else: c.move(U(t, q, T(32)), (700, 840, 1.9), (780, 860, 2.2)); c.bg('sidepark', tint=SD); c.tint = SD; dogold(c, lerp(560, 860, U(t, q, T(32))), G, 260, 1.05); c.glow(660, G - 60, 90, (255, 60, 70), .7 + .2 * math.sin(t * 7))
+    else: c.move(U(t, q, T(32)), (700, 840, 1.9), (780, 860, 2.2)); c.bg('sidepark', tint=SD); c.tint = SD; dogold(c, lerp(560, 860, U(t, q, T(32))), G, 260, 1.05); c.glow(lerp(440, 740, U(t, q, T(32))), G - 125, 90, (255, 60, 70), .7 + .2 * math.sin(t * 7))
 every(T(31), T(32), .3, 'step', .22)
 @scene(32, 33, 'cut')
 def z32(c, t):
