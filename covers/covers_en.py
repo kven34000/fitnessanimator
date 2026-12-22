@@ -31,6 +31,7 @@ def box(im, cx, y, s1, s2, size=54, col=RED):
     d.text((cx, y + 8), s1, font=fn, fill=BLACK + (255,), anchor='ma')
     d.text((cx, y + size * 1.12), s2, font=fn2, fill=col + (255,), anchor='ma')
 def art(n):
+    n = {'18b': '18a'}.get(n, n)
     return Image.open(f'{D}/art/{n}.png').convert('RGBA').resize((W, H), Image.LANCZOS)
 def grad(im, top=True, h=200, a=200):
     g = Image.new('L', (1, h)); g.putdata([int(a * (1 - i / h)) if top else int(a * i / h) for i in range(h)])
@@ -124,6 +125,20 @@ def c17(im):
     pill(im, (40, 690), 'BICEPS ONLY', 48, anchor='ld', bg=RED, fg=WHITE)
     pill(im, (1240, 690), '+ TRICEPS', 48, anchor='rd', bg=GREEN, fg=BLACK)
 C['17'] = c17
+def c18(im):
+    # painted-out badge on the grille of the car (no real brand on the cover)
+    b = im.crop((430, 96, 480, 134)); d = ImageDraw.Draw(im)
+    d.ellipse([441, 98, 481, 130], fill=(70, 74, 84, 255), outline=(22, 24, 30, 255), width=3)
+    text(im, (28, 4), '+1', 150, fill=YEL, stroke=12)
+    text(im, (30, 158), 'PEBBLE', 78, stroke=9)
+    text(im, (30, 238), 'A DAY', 78, stroke=9)
+    pill(im, (1250, 692), 'DAY 3,650', 62, anchor='rd', bg=RED, fg=WHITE)
+C['18'] = c18
+def c18b(im):
+    grad(im, False, 260, 200)
+    text(im, (300, 700), 'DAY 1', 120, anchor='md', stroke=11)
+    text(im, (950, 700), 'DAY 3,650', 120, anchor='md', fill=YEL, stroke=11)
+C['18b'] = c18b
 if __name__ == '__main__':
     os.makedirs(f'{D}/en', exist_ok=True)
     for n, fn in sorted(C.items()):

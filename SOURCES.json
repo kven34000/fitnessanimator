@@ -316,5 +316,37 @@
    "11": "0Ch612QeXso",
    "_schedule": "15,17,19,21,23,25,27,29 Dec 2026 17:00 NY"
   }
+ },
+ "batch18_2026-12-22": {
+  "_note": "18_backpack, Relax через браузер, 0 кредитов",
+  "sheets": {
+   "grandpa": "LwQBHpVswO",
+   "boy": "jUuXFvaLD0",
+   "boywalk": "vQDZe8va47",
+   "teenwalk": "eIGOYmndqL",
+   "teen": "ovW9T3y829",
+   "teenrun": "LwQBqFDswO",
+   "adult": "dtzyWeRXSL",
+   "lift": "UP5mr3Twny",
+   "crowd": "mEV3egUhJQ",
+   "props9": "9ZsQUfSNYZ",
+   "grandpa2": "BhY4eCgoQR",
+   "adultwalk": "1lfp53Gr4r",
+   "misc18": "XmnPpwtBfo",
+   "armwrestle": "gOqILC1SXO"
+  },
+  "bg": {
+   "snowstreet": "BhY4DfSoQR",
+   "ditch": "LwQBKXTswO",
+   "hill": "P3jEUeA42C",
+   "school": "jUuX5OxLD0",
+   "town": "u5BnmC3QLD",
+   "kitchennight": "p8AJWRAehw",
+   "kitchenday": "eIGOcJQdqL"
+  },
+  "covers": {
+   "18": "bxmTEHZ5Y2",
+   "18b": "YM9LZ48WeC"
+  }
  }
 }
