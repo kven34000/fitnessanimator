@@ -57,6 +57,24 @@ def mk(n, i=0):
     if n == 'strain': d = max(1., T(53) - T(52)); t = ts(d); return norm(lp(np.sign(np.sin(2 * np.pi * (44 + 1.5 * np.sin(t * 5)) * t)), 260) * (t / d) ** .7 * (1 + .3 * np.sin(t * 90)), .5)
     if n == 'cough': t = ts(.5); return norm(bp(nz(.5), 350, 1900) * (np.exp(-((t - .06) / .035) ** 2) + .8 * np.exp(-((t - .28) / .04) ** 2)), .3)
     if n == 'drop': return norm(mk('boom') + np.pad(mk('slam') * .7, (0, len(mk('boom')) - len(mk('slam')))), 1.)
+    if n.startswith('rain'): d = float(n.split(':')[1]); x = bp(nz(d), 900, 7500) * .5 + lp(nz(d), 500) * .5; t = ts(d); return norm(x * np.minimum(1, t * 3) * np.minimum(1, (d - t) * 3), .16)
+    if n.startswith('crowd'): d = float((n + ':2').split(':')[1]); t = ts(d); x = sum(bp(nz(d), f, f * 1.5) * (1 + .5 * np.sin(2 * np.pi * r * t + r)) for f, r in ((420, 3.1), (760, 4.3), (1250, 5.2), (2100, 3.7))); return norm(x * np.minimum(1, t * 6) * np.minimum(1, (d - t) * 1.6) ** 1.5, .34)
+    if n == 'clap': 
+        o = np.zeros(int(1.8 * SR))
+        for k in range(60): a = int(rng.uniform(0, 1.6) * SR); s = bp(nz(.03), 900, 3500) * np.exp(-ts(.03) * 160) * rng.uniform(.3, 1); o[a:a + len(s)] += s[:len(o) - a]
+        return norm(o, .3)
+    if n == 'firework': t = ts(1.5); return norm(swp(t, 240, 50, 18) * np.exp(-t * 9) + .5 * lp(nz(1.5), 1800) * np.exp(-t * 7) + .25 * hp(nz(1.5), 4000) * np.exp(-((t - .45) / .25) ** 2) * (rng.random(len(t)) > .93), .45)
+    if n == 'gong': t = ts(3.); return norm(sum(np.sin(2 * np.pi * f * t) * np.exp(-t * q) * g for f, q, g in ((196, .9, 1), (392.6, 1.4, .6), (587, 2, .4), (823, 3, .3), (1174, 4, .2))), .55)
+    if n == 'ding': t = ts(1.4); return norm(np.sin(2 * np.pi * 1318.5 * t) * np.exp(-t * 3.2) + .4 * np.sin(2 * np.pi * 2637 * t) * np.exp(-t * 6), .4)
+    if n == 'splash': t = ts(1.2); return norm(bp(nz(1.2), 300, 5500) * np.minimum(t / .02, 1) * np.exp(-t * 5) + .7 * swp(t, 220, 60, 12) * np.exp(-t * 9), .7)
+    if n == 'bark': t = ts(.26); f = 520 + 260 * np.exp(-((t - .05) / .04) ** 2); return norm(np.tanh(3 * np.sin(2 * np.pi * np.cumsum(f) / SR)) * env(t, .012, .06) + .3 * bp(nz(.26), 500, 3000) * env(t, .01, .05), .4)
+    if n == 'heart': o = np.zeros(int(.6 * SR)); t = ts(.25); s = swp(t, 90, 42, 20) * np.exp(-t * 18); o[:len(s)] += s; a = int(.22 * SR); o[a:a + len(s)] += .7 * s[:len(o) - a]; return norm(o, .6)
+    if n == 'whistle': t = ts(.5); return norm(np.sin(2 * np.pi * (2300 + 60 * np.sin(2 * np.pi * 32 * t)) * t) * np.minimum(1, t * 60) * np.minimum(1, (.5 - t) * 14), .22)
+    if n == 'paper': t = ts(.35); return norm(hp(nz(.35), 2200) * (np.exp(-((t - .06) / .04) ** 2) + .7 * np.exp(-((t - .22) / .06) ** 2)), .16)
+    if n == 'clank': t = ts(.6); return norm(sum(np.sin(2 * np.pi * f * j * t) * np.exp(-t * q) for f, q in ((640, 9), (1530, 13), (2470, 18), (3890, 26))) + .4 * nz(.6) * np.exp(-t * 90), .42)
+    if n == 'knock': t = ts(.16); return norm(swp(t, 420, 160, 40) * np.exp(-t * 34) + .3 * lp(nz(.16), 1800) * np.exp(-t * 60), .5)
+    if n == 'thunder': t = ts(3.); return norm(lp(nz(3.), 220) * np.exp(-t * 1.1) * (1 + .5 * np.sin(t * 9)) + .4 * lp(nz(3.), 1500) * np.exp(-t * 7), .8)
+    if n == 'magic': t = ts(1.6); return norm(sum(np.sin(2 * np.pi * f * t) * env(np.maximum(t - k * .09, 0), .004, .4) * (t > k * .09) for k, f in enumerate((523, 659, 784, 988, 1175, 1568, 1976))) + .15 * bp(nz(1.6), 2000, 9000) * np.sin(np.pi * t / 1.6), .32)
     raise KeyError(n)
 def add(b, x, t, g=1.):
     i = int(t * SR); 
@@ -131,15 +149,20 @@ def section(a, b, bpm, prg, style):
             [play(piano(m, 2, .13), t + i * 2 * bt, 1, .7) for i, m in enumerate(mel) if i * 2 * bt < L]
             for i in range(int(L / bt + .01)): play(kick(.42), t + i * bt, 1, .1); play(hat(.6), t + (i + .5) * bt, 1, .1); play(snare(.3), t + i * bt, 1, .25) if i % 2 else None; play(bass(root - 12, bt * .8, .17), t + i * bt, 1, .05)
         t += bar; n += 1
-br = at(3, 'breaks'); lift = at(54, 'leave') - .1
-def fit(a, b, bars, lo=1): return bars * 4 * 60 / (b - a)
-section(0, br, 60 * 4 * 3 / br if 60 * 4 * 3 / br > 60 else 60 * 4 * 6 / br, PRG, 'mystery')
-section(br + 1.2, T(6), 116, PRG, 'mystery')
-section(T(6), T(35), 118, WAR, 'warm')
-section(T(35), T(37), 96, PRG, 'sad'); section(T(39), T(44), 78, PRG, 'sad')
-section(T(44), at(46, 'hits'), 126, PRG, 'build'); play(pad([57, 64, 69, 76], T(49) - T(47), .12, 2600), T(47), 1, 1.); section(T(49), T(52), 132, PRG, 'build')
-bp_ = 4 * 60 * 4 / (T(55) - lift) ; section(lift, T(55) + .1, 122, WAR, 'epic'); 
-play(pad([45, 57, 64], T(57) - T(55), .08, 700), T(55), 1, 1.); section(T(57), T(65) - .2, 82, WAR, 'love'); section(T(65), S.DUR - 2.4, 124, WAR, 'up'); play(piano(72, 4, .2), S.DUR - 2.4, 1, 1.); play(piano(64, 4, .16), S.DUR - 2.4, 1, 1.); play(piano(48, 4, .2), S.DUR - 2.4, 1, 1.)
+if hasattr(S, 'MUSIC'):
+    for q in S.MUSIC: section(q[0], q[1], q[2], dict(am=PRG, maj=WAR)[q[3]], q[4])
+    for (t0, d, ms, g) in getattr(S, 'PADS', []): play(pad(ms, d, g, 1500), t0, 1, 1.)
+    for m, g in ((72, .2), (64, .16), (48, .2)): play(piano(m, 4, g), S.DUR - 2.4, 1, 1.)
+else:   # episode 18
+    br = at(3, 'breaks'); lift = at(54, 'leave') - .1
+    def fit(a, b, bars, lo=1): return bars * 4 * 60 / (b - a)
+    section(0, br, 60 * 4 * 3 / br if 60 * 4 * 3 / br > 60 else 60 * 4 * 6 / br, PRG, 'mystery')
+    section(br + 1.2, T(6), 116, PRG, 'mystery')
+    section(T(6), T(35), 118, WAR, 'warm')
+    section(T(35), T(37), 96, PRG, 'sad'); section(T(39), T(44), 78, PRG, 'sad')
+    section(T(44), at(46, 'hits'), 126, PRG, 'build'); play(pad([57, 64, 69, 76], T(49) - T(47), .12, 2600), T(47), 1, 1.); section(T(49), T(52), 132, PRG, 'build')
+    bp_ = 4 * 60 * 4 / (T(55) - lift) ; section(lift, T(55) + .1, 122, WAR, 'epic'); 
+    play(pad([45, 57, 64], T(57) - T(55), .08, 700), T(55), 1, 1.); section(T(57), T(65) - .2, 82, WAR, 'love'); section(T(65), S.DUR - 2.4, 124, WAR, 'up'); play(piano(72, 4, .2), S.DUR - 2.4, 1, 1.); play(piano(64, 4, .16), S.DUR - 2.4, 1, 1.); play(piano(48, 4, .2), S.DUR - 2.4, 1, 1.)
 t = ts(2.4); ir = nz(2.4) * np.exp(-t * 2.6); ir = lp(ir, 5200); ir /= np.sqrt((ir ** 2).sum()); rv = fftconvolve(wet, ir)[:N]; music = hp(dry + .8 * rv, 32)
 # ---------- voice + duck ----------
 v, sr = sf.read(f'{VD}/vo/vo.wav'); v = np.interp(np.arange(int(len(v) * SR / sr)) * sr / SR, np.arange(len(v)), v); v = hp(v, 75); v = v + .22 * bp(v, 2600, 7000); V = np.zeros(N); V[:len(v)] = v[:N]

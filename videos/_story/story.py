@@ -73,7 +73,7 @@ def blend(dst, src, x, y, alpha=1.0):
 _bg = {}
 def bgimg(n):
     if n not in _bg:
-        im = cv2.imread(f'{BGD}/{n}.png'); wd = 2752 if im.shape[1] < 2 * im.shape[0] else round(1548 * im.shape[1] / im.shape[0]); im = cv2.resize(im, (wd, 1548), interpolation=cv2.INTER_AREA) if im.shape[1] != wd else im   # panoramas keep their width
+        im = cv2.imread(f'{BGD}/{n}.png' if os.path.exists(f'{BGD}/{n}.png') else f'{BGD}/{n}.jpg'); wd = 2752 if im.shape[1] < 2 * im.shape[0] else round(1548 * im.shape[1] / im.shape[0]); im = cv2.resize(im, (wd, 1548), interpolation=cv2.INTER_AREA) if im.shape[1] != wd else im   # panoramas keep their width
         _bg[n] = im
     return _bg[n]
 _vig = None
