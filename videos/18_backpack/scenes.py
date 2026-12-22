@@ -6,8 +6,11 @@ import story as K
 from story import *
 import vo_align5 as VA
 F_HAND = f'{K.ROOT}/engine/fonts/PatrickHand.ttf'
-K.ANCH.update(lift='heel', armwrestle='mid', props9='mid', misc18='mid', props5='mid', props6='mid', grandpa2='feet', grandpa='feet', crowd='feet')
-K.REFH.update(teenrun=850, crowd=850, props9=1000, misc18=1000, armwrestle=1000, props5=1000, props6=1000, adult=860, lift=890, teen=850, boy=850)
+K.ANCH.update(lift='heel', armwrestle='mid', props9='mid', misc18='mid', props5='mid', props6='mid', grandpa2='feet', grandpa='feet', crowd='feet', gplift='right', driverlift='heel', gpwrite='feet', gpsew='feet', gpheart='feet', adultsnap='feet', adultread='feet', adulttalk='feet', adultjump='torso', boyshrug='feet', teenthrow='feet', teenshout='feet', teenshrug='feet', boycheer='feet', crowdgasp='mid')
+K.REFH.update(crowdgasp=514, boycheer=848)
+K.REFH.update(teenrun=850, crowd=850, props9=1000, misc18=1000, armwrestle=1000, props5=1000, props6=1000, adult=860, lift=890, teen=850, boy=850, gplift=841, driverlift=640, gpwrite=843, gpsew=1010, gpheart=863, adultsnap=867, adultread=872, adulttalk=873, adultjump=850, boyshrug=853, teenthrow=835, teenshout=843, teenshrug=845, teenrun2=850)
+TW2 = [0, 1, 2, 2, 8, 5, 6, 7]; AW2 = [0, 1, 2, 2, 3, 3, 6, 7]; AW3 = [0, 5, 2, 3, 4, 5, 6, 7]
+def loop(t0, t1, frames, dt): return [(t0 + j * dt, frames[j % len(frames)]) for j in range(int((t1 - t0) / dt) + 1)]
 SG = VA.SG; WORDS = VA.WORDS; NP = len(SG); TAIL = 9.0; DUR = SG[-1][1] + TAIL
 T = lambda i: 0.0 if i == 0 else (SG[i][0] - 0.12 if i < NP else DUR)
 E_ = lambda i: SG[i][1]
@@ -70,9 +73,9 @@ def s0(c, t):
     st = 0 if u < .3 else 1 if u < .62 else 2; b0 = [0, .3, .62][st] * _h1
     beat = .42; ph = (t % beat); 
     if st: c.oy += (6 if st == 1 else 13) * math.exp(-ph * 14) * math.sin(ph * 60)
-    c.bg('hill'); c.tint = WARM
-    nm, h = [('boywalk', 430), ('teenwalk', 560), ('adultwalk', 690)][st]
-    c.walk(nm, X, G - 40, h * (1 + .12 * math.exp(-(t - b0) * 9) if t > b0 and st else 1), stride=.36)
+    c.bg('sidehill'); c.tint = WARM
+    nm, h = [('boywalk', 430), ('teenwalk2', 560), ('adultwalk2', 690)][st]
+    c.walk(nm, X, G - 40, h * (1 + .12 * math.exp(-(t - b0) * 9) if t > b0 and st else 1), stride=.36, seq=[None, TW2, AW2][st])
     if st == 2: c.dust(math.floor(t / beat) * beat, X + 30, G - 40, 12, 60, .5)
     c.fall('leaf', 26); c.flash(b0 if st else -9, .16, a=.55)
     hud(c, t, n)
@@ -96,21 +99,23 @@ def coin(c, x, y, r):
 @scene(2, 3, 'cut')
 def s2(c, t):
     u = U(t, T(2), T(3)); c.move(u, (820, 600, 1.35), (1000, 600, 1.5)); c.bg('school'); c.tint = NOON; tt = at(2, 'school') - .25
-    if t < tt: c.walk('teenwalk', lerp(560, 1010, U(t, T(2), tt)), G - 20, 640, stride=.36)
+    if t < tt: c.walk('teenwalk2', lerp(560, 1010, U(t, T(2), tt)), G - 20, 640, stride=.36, seq=TW2)
     else:
-        c.spr('teen', 4, 1010, G - 20, 650, **c.breathe()); c.text('?', 1230, 430, 150, tt + .1, None, col=YEL, world=True)
+        c.spr('teenwalk2', 2, 1010, G - 20, 640, **c.breathe(.012, 5)); c.text('?', 1230, 430, 150, tt + .1, None, col=YEL, world=True)
 steps(T(2), at(2, 'school') - .3, .4, .4)
 _br = at(3, 'breaks')
 @scene(3, 4, 'cut')
 def s3(c, t):
     if t < _br:
-        c.move(U(t, T(3), _br), (960, 560, 1.15), (960, 430, 1.75)); c.bg('ditch'); c.tint = SUNSET; c.spr('adult', 0, 960, G - 20, 760, **c.breathe()); 
+        c.move(U(t, T(3), _br), (960, 560, 1.15), (960, 430, 1.75)); c.bg('ditch'); c.tint = SUNSET; c.act('adultsnap', [(T(3), 0), (_br - .12, 1)], 960, G - 20, 760)
     else:
-        q = U(t, _br + .02, _br + .34); c.shake(_br + .34, 34, .6); c.cam(960, 640, lerp(1.35, 1.2, U(t, _br, T(4)))); c.bg('ditch'); c.tint = SUNSET
-        c.spr('adult', 4 if t < _br + 1.5 else 1, 760, G - 20, 760, **c.breathe())
-        by = lerp(560, G + 10, q * q); c.shadow(1200, G - 6, 420); c.fr(sheet('props9').fr[4], 1200, by, .78, rot=lerp(-30, 0, q)); c.dust(_br + .34, 1200, G - 10, 26, 120, .9)
+        q = U(t, _br + .28, _br + .56); c.shake(_br + .56, 34, .6); c.cam(960, 640, lerp(1.35, 1.2, U(t, _br, T(4)))); c.bg('ditch'); c.tint = SUNSET
+        by = lerp(620, G + 10, q * q)
+        if t > _br + .28: c.shadow(1200, G - 6, 420 * q + 9); c.fr(sheet('props9').fr[4], lerp(990, 1200, q), by, .78, rot=lerp(-30, 0, q))
+        c.act('adultsnap', [(_br, 1), (_br + .1, 2), (_br + .3, 4), (_br + .8, 5), (_br + 1.5, 6), (_br + 2.6, 7)], 760, G - 20, 760)
+        c.dust(_br + .56, 1200, G - 10, 26, 120, .9)
         c.flash(_br, .25)
-sfx(_br - .02, 'snap', 1.2); sfx(_br + .34, 'boom', 1.2)
+sfx(_br - .02, 'snap', 1.2); sfx(_br + .56, 'boom', 1.2)
 CARW, CARH = 853, 430
 def car(c, px, y, ang, h=CARH):
     """small car, front to the left, turning around its rear wheel at (px, y)"""
@@ -143,7 +148,7 @@ _t1 = at(6, 'lost')
 def s6(c, t):
     lose = at(6, 'cousin') - .1; c.shake(lose, 22, .4); c.move(U(t, T(6), T(7)), (900, 640, 1.15), (960, 560, 1.45)); c.bg('kitchenday', **KD); c.tint = WARM
     if t < _t1 - .1:
-        c.cam(960, 560, 1.3); c.bg('kitchenday', **KD); c.spr('boy', 0, 960, G, 640, **c.breathe()); c.text('10 YEARS OLD', 1420, 380, 84, at(6, "you're"), None, world=False); c.text('SKINNY', 1420, 500, 84, at(6, 'skinny'), None, col=YEL, world=False)
+        c.cam(960, 560, 1.3); c.bg('kitchenday', **KD); c.act('boyshrug', [(T(6), 0), (at(6, "you're"), 2), (at(6, 'skinny') - .1, 1)], 960, G, 640); c.text('10 YEARS OLD', 1420, 380, 84, at(6, "you're"), None, world=False); c.text('SKINNY', 1420, 500, 84, at(6, 'skinny'), None, col=YEL, world=False)
         c.text('DAY 1', 400, 300, 170, T(6) + .05, None, anim='slam')
     else:
         i = 0 if t < lose - .7 else 1 if t < lose else 2; x = 960 + (3 * math.sin(t * 50) if i < 2 else 0); c.spr('armwrestle', i, x, G + 10, 880, shadow=False)
@@ -151,25 +156,25 @@ def s6(c, t):
 sfx(T(6) + .15, 'slam', .9); sfx(at(6, 'cousin') - .1, 'thud', 1.2)
 @scene(7, 8, 'cut')
 def s7(c, t):
-    c.move(U(t, T(7), T(8)), (960, 480, 1.3), (960, 400, 1.75)); c.bg('kitchenday', blur=5, **KD); c.tint = WARM; c.spr('grandpa', 0, 960, G + 60, 860, **c.breathe())
+    c.move(U(t, T(7), T(8)), (960, 480, 1.3), (960, 400, 1.75)); c.bg('kitchenday', blur=5, **KD); c.tint = WARM; c.act('gpwrite' if t > at(7, "didn't") else 'grandpa', [(T(7), 0)], 960, G + 60, 860)
 @scene(8, 9, 'cut')
 def s8(c, t):
     q = at(8, 'wear') - .15
     if t < q:
-        c.move(U(t, T(8), q), (1000, 560, 1.2), (980, 560, 1.4)); c.bg('kitchenday', **KD); c.tint = WARM; c.spr('grandpa2', 3, 980, G, 760, rot=.8 * math.sin(t * 7), **c.breathe())
-        c.glow(1010, 640, 90, (255, 240, 180), .3 + .25 * math.sin(t * 10))
+        c.move(U(t, T(8), q), (1000, 560, 1.2), (980, 560, 1.4)); c.bg('kitchenday', **KD); c.tint = WARM; c.act('gpsew', loop(T(8), q, [0, 1, 2, 3, 4, 1, 2, 5], .34), 980, G, 900)
     else:
-        c.move(U(t, q, T(9)), (900, 470, 1.35), (860, 430, 1.55)); c.bg('kitchenday', blur=5, **KD); c.tint = WARM; c.spr('grandpa', 1, 860, G + 30, 860, **c.breathe())
-        c.text('WEAR IT', 1390, 300, 120, at(8, 'wear'), None, world=False); c.text('EVERY DAY', 1390, 450, 120, at(8, 'every'), None, col=YEL, world=False); c.text('NO MATTER WHAT', 1390, 580, 76, at(8, 'matter') - .15, None, world=False)
+        c.move(U(t, q, T(9)), (900, 470, 1.35), (860, 430, 1.55)); c.bg('kitchenday', blur=5, **KD); c.tint = WARM; c.act('gpheart' if q + .3 < t < at(8, 'matter') - .3 else 'grandpa', [(q, 1)] if t < q + .3 or t >= at(8, 'matter') - .3 else [(q + .3, 3), (at(8, 'every') - .1, 4)], 770, G + 30, 860)
+        c.text('WEAR IT', 1450, 300, 120, at(8, 'wear'), None, world=False); c.text('EVERY DAY', 1450, 450, 120, at(8, 'every'), None, col=YEL, world=False); c.text('NO MATTER WHAT', 1450, 570, 76, at(8, 'matter') - .15, None, world=False)
 for _w in ('wear', 'every', 'matter'): sfx(at(8, _w), 'pop', .8)
 @scene(9, 10, 'cut')
 def s9(c, t):
     q = at(9, 'walk') - .1
-    if t < q: c.cam(960, 600, 1.4); c.bg('kitchenday', **KD); c.tint = WARM; c.spr('boy', 1, 960, G, 620, sy=pop(t, T(9), .2) * .1 + .9)
-    else: u = U(t, q, T(10)); c.move(u, (700, 640, 1.3), (900, 640, 1.3)); c.bg('town'); c.walk('boywalk', lerp(480, 960, u), G - 10, 560, stride=.36)
+    if t < q: c.pan = 0; c.cam(960, 600, 1.4); c.bg('kitchenday', **KD); c.tint = WARM; c.act('boyshrug', [(T(9), 2), (T(9) + .16, 3), (T(9) + .3, 4), (q - .2, 5), (q - .08, 6)], 960, G, 620)
+    else: u = U(t, q, T(10)); c.move(u, (700, 640, 1.3), (900, 640, 1.3)); c.bg('sidetown'); c.walk('boywalk', lerp(480, 960, u), G - 10, 560, stride=.36)
 steps(at(9, 'walk'), T(10), .32, .4)
 @scene(10, 11, 'cut')
 def s10(c, t):
+    if t < at(10, 'secret') - .55: c.move(U(t, T(10), T(11)), (960, 560, 1.35), (960, 560, 1.7)); c.bg('kitchennight', dark=.1); c.tint = (.9, .8, .7); c.act('gpsew', loop(T(10), T(11), [1, 2, 3, 4], .3), 960, G, 900); return
     q = at(10, 'secret'); c.move(U(t, T(10), T(11)), (960, 520, 1.05), (960, 700, 1.75)); c.bg('town', blur=18, dark=.35); f = sheet('props9').fr[0]
     c.glow(960, 560, 700, (255, 120, 90), .28); c.shadow(960, 1000, 640); c.fr(f, 960, 1010, 1.25)
     if t > q:
@@ -182,9 +187,9 @@ sfx(at(10, 'secret'), 'reveal', .9)
 def s11(c, t):
     q = at(11, 'notebook') - .5
     if t < q:
-        c.move(U(t, T(11), q), (960, 560, 1.25), (960, 600, 1.75)); c.bg('kitchenday', blur=4, **KD); c.tint = WARM; c.spr('grandpa2', 4, 960, G + 40, 860, **c.breathe())
-        k = U(t, at(11, 'pebble'), at(11, 'pebble') + .4)
-        if 0 < k < 1: c.fr(sheet('props9').fr[1], 1030, lerp(560, 690, k * k), .3)
+        c.move(U(t, T(11), q), (960, 560, 1.25), (960, 600, 1.75)); c.bg('kitchenday', blur=4, **KD); c.tint = WARM; c.act('gpsew', [(T(11), 6), (at(11, 'pebble') + .05, 7)], 960, G + 60, 900)
+        k = U(t, at(11, 'pebble') + .05, at(11, 'pebble') + .4)
+        if 0 < k < 1: c.fr(sheet('props9').fr[1], 1035, lerp(545, 640, k * k), .26, alpha=1 - U(k, .85, 1))
     else:
         c.move(U(t, q, T(12)), (960, 560, 1.05), (960, 540, 1.25)); c.bg('kitchenday', blur=22, dark=.3); f = sheet('misc18').fr[7]; c.shadow(960, 950, 900); c.fr(f, 960, 900, 2.0, rot=-2)
         c.text('Day 1.', 690, 420, 110, at(11, 'writes'), None, col=(40, 40, 70), stroke=0, f=F_HAND, anim='fade', world=True, rot=-2); c.text('1', 1240, 520, 330, at(11, 'one', 1), None, col=(190, 30, 40), stroke=0, f=F_HAND, world=True, rot=-2)
@@ -192,13 +197,13 @@ sfx(at(11, 'pebble') + .4, 'pebble', 1.3); sfx(at(11, 'writes'), 'scribble', .8)
 # ================= C. YEAR ONE =================
 @scene(12, 13, 'whip')
 def s12(c, t):
-    u = U(t, T(12), T(13)); c.move(u, (620, 640, 1.3), (1080, 640, 1.3)); c.bg('hill'); c.tint = WARM; c.walk('boywalk', lerp(380, 1180, u), G - 30, 540, stride=.36); c.fall('leaf', 34)
+    u = U(t, T(12), T(13)); c.move(u, (620, 640, 1.3), (1080, 640, 1.3)); c.bg('sidehill'); c.tint = WARM; c.walk('boywalk', lerp(380, 1180, u), G - 30, 540, stride=.36); c.fall('leaf', 34)
     yearcard(c, t, T(12), 'YEAR 1', '365 PEBBLES')
 steps(T(12), T(13), .36, .35)
 @scene(13, 14, 'cut')
 def s13(c, t):
     q = at(13, 'because') - .1
-    if t < q: c.move(U(t, T(13), q), (960, 520, 1.3), (960, 470, 1.5)); c.bg('town', blur=4); c.spr('boy', 5, 960, G, 720, **c.breathe()); c.text('?', 1190, 330, 200, T(13) + .3, None, col=YEL, world=True, rot=10 * math.sin(t * 3))
+    if t < q: c.move(U(t, T(13), q), (960, 520, 1.3), (960, 470, 1.5)); c.bg('town', blur=4); c.act('boyshrug', [(T(13), 1), (T(13) + .7, 2), (at(13, 'feel') - .1, 3), (at(13, 'feel') + .1, 4)], 960, G, 720); c.text('?', 1190, 330, 200, T(13) + .3, None, col=YEL, world=True, rot=10 * math.sin(t * 3))
     else:   # the brain as a detector: big jump = alarm, small steps = nothing
         c.cam(960, 540, 1); c.bg('town', blur=30, dark=.62); u = U(t, q + .1, T(14) - .3); x0, x1, yb = 300, 1620, 760
         cv2.line(c.cv, (x0, yb), (x1, yb), (255, 255, 255), 5, cv2.LINE_AA); b = at(13, 'big'); pts = []
@@ -231,7 +236,7 @@ def muscle(c, x, y, h, part, t0):
     for dx, dy, r in q: c.glow(x + dx * h, y - dy * h, r * h * 1.35, (255, 60, 80) if part == 'heart' else (40, 255, 110), a)
 @scene(16, 17, 'cut')
 def s16(c, t):
-    q = at(16, 'night') - .2; u = U(t, T(16), T(17)); nt = ease(U(t, q, q + .5)); x = lerp(620, 1240, u); c.move(u, (760, 600, 1.35), (1120, 600, 1.35)); c.bg('town', tint=(lerp(1, .34, nt), lerp(1, .38, nt), lerp(1, .66, nt))); c.tint = (lerp(1, .6, nt), lerp(1, .64, nt), lerp(1, .9, nt))
+    q = at(16, 'night') - .2; u = U(t, T(16), T(17)); nt = ease(U(t, q, q + .5)); x = lerp(620, 1240, u); c.move(u, (760, 600, 1.35), (1120, 600, 1.35)); c.bg('sidetown', tint=(lerp(1, .34, nt), lerp(1, .38, nt), lerp(1, .66, nt))); c.tint = (lerp(1, .6, nt), lerp(1, .64, nt), lerp(1, .9, nt))
     c.walk('boywalk', x, G - 10, 620, stride=.36); muscle(c, x, G - 10, 620, 'legs', at(16, 'legs')); muscle(c, x, G - 10, 620, 'back', at(16, 'back'))
     if nt > .3: c.fr(sheet('props6').fr[7], 1640, 330, .75, alpha=nt, world=False)
     c.text('LEGS', 420, 420, 90, at(16, 'legs'), q, col=GRN); c.text('BACK', 420, 540, 90, at(16, 'back'), q, col=GRN); c.text('+1% STRONGER', 520, 300, 96, at(16, 'stronger') - .3, None, col=GRN) if False else None
@@ -244,14 +249,14 @@ sfx(at(17, 'beat') + .1, 'thud', 1.2)
 # ================= D. YEAR THREE =================
 @scene(18, 19, 'whip')
 def s18(c, t):
-    u = U(t, T(18), T(19)); c.move(u, (700, 640, 1.3), (1000, 640, 1.3)); c.bg('town'); c.walk('teenwalk', lerp(560, 1160, u), G - 10, 640, stride=.36); yearcard(c, t, T(18), 'YEAR 3', '24 POUNDS')
+    u = U(t, T(18), T(19)); c.move(u, (700, 640, 1.3), (1000, 640, 1.3)); c.bg('sidetown'); c.walk('teenwalk2', lerp(560, 1160, u), G - 10, 640, stride=.36, seq=TW2); yearcard(c, t, T(18), 'YEAR 3', '24 POUNDS')
 @scene(19, 20, 'cut')
 def s19(c, t):
     u = U(t, T(19), T(20)); c.move(u, (800, 600, 1.12), (1120, 600, 1.2)); c.bg('school'); c.tint = NOON
     b = abs(math.sin(t * 5)); q = at(19, 'everybody')
     for i, (n, x) in enumerate(((1, 380), (4, 1420), (6, 1700))): c.spr('crowd', n, x, G - 90 + 10, 620 if n != 4 else 640, sy=1 - .025 * b, sx=1 + .012 * b)
     c.text('*PANT*', 420, 270, 70, q + .5, at(19, 'you') - .3, world=True, rot=-8); c.text('*PANT*', 1560, 250, 70, q + .9, at(19, 'you') - .1, world=True, rot=7)
-    x = lerp(-150, 1130, U(t, q - .4, T(20))); c.walk('teenwalk', x, G + 10, 640, stride=.36)
+    x = lerp(-150, 1130, U(t, q - .4, T(20))); c.walk('teenwalk2', x, G + 10, 640, stride=.36, seq=TW2)
     if t > at(19, 'talking') - .35: c.text('SO ANYWAY...', x + 40, 275, 66, at(19, 'talking') - .35, None, world=True, box=(35, 90, 200))
     c.text('3RD FLOOR', 960, 170, 100, at(19, 'third'), q + .2, col=YEL)
 steps(at(19, 'everybody'), T(20), .38, .4); sfx(at(19, 'talking') - .3, 'pop', .8)
@@ -261,18 +266,19 @@ def s20(c, t):
     c.move(U(t, T(20), T(21)), (900, 600, 1.1), (1000, 580, 1.3)); 
     if q > t > at(20, 'falls') - .3: c.tremble(4)
     c.bg('town'); f = sheet('props9').fr[6]; c.shadow(900, 860, 1300); c.fr(f, 900, 880, 2.0)
-    w = 1 + .02 * math.sin(t * 34); c.spr('misc18', 0, 700, G + 10, 800, sx=w, sy=2 - w); c.spr('teen', 4 if t > b else 0, 1290, G + 10, 680, **c.breathe())
-    c.text('WHAT DO YOU\nHAVE IN THERE?!', 640, 190, 62, q, None, box=(35, 90, 200)); c.text('BOOKS.', 1660, 300, 92, b, None, box=(200, 30, 45))
+    fa = at(20, 'falls') - .15; li = at(20, 'lifts') - .2
+    c.act('driverlift', [(T(20), 0), (li, 1), (li + .4, 2), (li + .85, 3), (at(20, 'you') + .05, 4), (fa, 5), (fa + .75, 6), (q, 7)], 430, G + 10, 760, shadow=False); c.act('teenshrug', [(T(20), 0), (fa, 1), (q + .3, 2), (b - .2, 4), (b, 5), (b + .5, 6)], 1330, G + 10, 690)
+    c.text('WHAT DO YOU\nHAVE IN THERE?!', 850, 130, 62, q, None, box=(35, 90, 200)); c.text('BOOKS.', 1690, 160, 92, b, None, box=(200, 30, 45))
 sfx(at(20, 'falls') - .2, 'creak', .9); sfx(at(20, 'books'), 'pop', 1.0)
 @scene(21, 22, 'whip')
 def s21(c, t):
-    u = U(t, T(21), T(22)); c.move(u, (760, 640, 1.18), (1060, 640, 1.18)); c.bg('hill', tint=(1.05, .92, .8)); c.tint = (.95, .86, .76)
-    for i, (dx, h, y) in enumerate(((-520, 470, 930), (-260, 520, 960), (30, 570, G))): c.walk('teenwalk', lerp(620, 1120, u) + dx, y, h, stride=.36, x0=0)
+    u = U(t, T(21), T(22)); c.move(u, (760, 640, 1.18), (1060, 640, 1.18)); c.bg('sidehill', tint=(1.05, .92, .8)); c.tint = (.95, .86, .76)
+    for i, (dx, h, y) in enumerate(((-520, 470, 930), (-260, 520, 960), (30, 570, G))): c.walk('teenwalk2', lerp(620, 1120, u) + dx, y, h, stride=.36, seq=TW2, x0=0)
     c.text('RUCKING', 960, 150, 200, at(21, 'rucking') - .05, None, col=YEL, anim='slam'); c.text('WALKING WITH WEIGHT', 960, 290, 70, at(21, 'walking'), None); c.fall('leaf', 30)
 steps(T(21), T(22), .34, .55, 'march'); sfx(at(21, 'rucking') + .1, 'slam', 1.0)
 @scene(22, 23, 'cut')
 def s22(c, t):
-    u = U(t, T(22), T(23)); x = lerp(760, 1120, u); c.move(u, (840, 560, 1.5), (1080, 560, 1.5)); c.bg('town', dark=.45); c.tint = (.72, .74, .82); c.walk('teenwalk', x, G + 60, 820, stride=.36); y = G + 60
+    u = U(t, T(22), T(23)); x = lerp(760, 1120, u); c.move(u, (840, 560, 1.5), (1080, 560, 1.5)); c.bg('sidetown', dark=.45); c.tint = (.72, .74, .82); c.walk('teenwalk2', x, G + 60, 820, stride=.36, seq=TW2); y = G + 60
     for p, w in (('heart', 'heart'), ('legs', 'legs'), ('core', 'core'), ('back', 'back')): muscle(c, x, y, 820, p, at(22, w))
     for i, (p, w, col) in enumerate((('HEART', 'heart', RED), ('LEGS', 'legs', GRN), ('CORE', 'core', GRN), ('BACK', 'back', GRN))): c.text(p, 330, 260 + i * 140, 100, at(22, w), None, col=col)
     c.text('AT THE\nSAME TIME', 1560, 330, 96, at(22, 'same') - .1, None, col=YEL)
@@ -280,18 +286,18 @@ for _w in ('heart', 'legs', 'core', 'back'): sfx(at(22, _w), 'pop', .9)
 @scene(23, 24, 'cut')
 def s23(c, t):
     q = at(23, 'because') - .1; c.move(U(t, T(23), T(24)), (1060, 560, 1.25), (900, 560, 1.12)); c.bg('hill'); c.tint = WARM; u = U(t, T(23), T(24) + 1.5)
-    x, y, h = lerp(900, 1180, u), lerp(1000, 640, u), lerp(620, 260, u); c.walk('teenwalk', x, y, h, stride=.36); c.text('2X A DAY', 480, 230, 110, at(23, 'twice'), q, col=YEL); c.text('UPHILL', 480, 360, 110, at(23, 'uphill'), q)
+    x, y, h = lerp(900, 1180, u), lerp(1000, 640, u), lerp(620, 260, u); c.walk('teenwalk2', x, y, h, stride=.36, seq=TW2); c.text('2X A DAY', 480, 230, 110, at(23, 'twice'), q, col=YEL); c.text('UPHILL', 480, 360, 110, at(23, 'uphill'), q)
     if t > q: k = back(U(t, q, q + .4)); c.spr('grandpa2', 7, lerp(-300, 420, k), G + 40, 760); c.text('SHHH...', 560, 250, 84, q + .35, None, world=True)
 sfx(at(23, 'because'), 'whoosh', .6)
 # ================= E. YEAR FIVE =================
 @scene(24, 25, 'whip')
 def s24(c, t):
-    u = U(t, T(24), T(25)); c.move(u, (800, 640, 1.25), (1000, 640, 1.25)); c.bg('hill'); c.tint = WARM; c.walk('teenwalk', lerp(640, 1150, u), G - 20, 680, stride=.36); yearcard(c, t, T(24), 'YEAR 5', '40 POUNDS'); c.fall('leaf', 30)
+    u = U(t, T(24), T(25)); c.move(u, (800, 640, 1.25), (1000, 640, 1.25)); c.bg('sidehill'); c.tint = WARM; c.walk('teenwalk2', lerp(640, 1150, u), G - 20, 680, stride=.36, seq=TW2); yearcard(c, t, T(24), 'YEAR 5', '40 POUNDS'); c.fall('leaf', 30)
 @scene(25, 26, 'cut')
 def s25(c, t):
     q = at(25, 'forget') - .2; c.bg('kitchenday', **KD)
     if t < q:
-        c.cam(960, 540, 1.1); c.tremble(3); c.bg('kitchenday', **KD); c.tint = WARM; c.fr(sheet('props5').fr[0], 420, 620, .85, rot=9 * math.sin(t * 40)); x = lerp(700, 2300, U(t, T(25) + .3, q)); c.walk('teenrun', x, G - 10, 640, stride=.62); c.text('LATE!', 1000, 260, 170, at(25, 'late'), None, col=RED)
+        c.cam(960, 540, 1.1); c.tremble(3); c.bg('kitchenday', **KD); c.tint = WARM; c.fr(sheet('props5').fr[0], 420, 620, .85, rot=9 * math.sin(t * 40)); x = lerp(700, 2300, U(t, T(25) + .3, q)); c.walk('teenrun2', x, G - 10, 640, stride=.62); c.text('LATE!', 1000, 260, 170, at(25, 'late'), None, col=RED)
     else: c.move(U(t, q, T(26)), (960, 700, 1.3), (960, 760, 1.9)); c.bg('kitchenday', **KD); c.tint = WARM; c.shadow(960, 985, 420); c.fr(sheet('props9').fr[0], 960, 1000, .72, rot=1.5 * math.sin(t * 3)); c.text('FORGOT\nME', 420, 330, 110, at(25, 'backpack') - .1, None, col=YEL)
 sfx(T(25), 'bell', .8); sfx(at(25, 'forget') - .2, 'whoosh', .5)
 _ps = at(26, 'pass') 
@@ -301,8 +307,8 @@ def s26(c, t):
     c.speed(.35 + .15 * slow, 34); bx = lerp(1250, 420, ease(U(t, T(26) + .2, _ps + .7))); f = sheet('props9').fr[6]
     c.cam(960, 540, 1); c.shadow(bx, 905, 1250); c.fr(f, bx, 905 + 5 * math.sin(t * 37), 1.9); rx = lerp(260, 1290, ease(U(t, T(26) + .2, _ps + .7)))
     k = int(t * 17) % 8
-    for g in (3, 2, 1): c.spr('teenrun', k, rx - g * 70, G, 700, shadow=False, alpha=.16 * (4 - g) * .8)
-    c.spr('teenrun', k, rx, G, 700); c.dust(math.floor(t / .24) * .24, rx - 60, G - 6, 8, 50, .4, (220, 215, 210)); c.text('FASTER THAN\nTHE BUS', 1380, 210, 100, _ps, None, col=YEL, anim='slam')
+    for g in (3, 2, 1): c.spr('teenrun2', k, rx - g * 70, G, 700, shadow=False, alpha=.16 * (4 - g) * .8)
+    c.spr('teenrun2', k, rx, G, 700); c.dust(math.floor(t / .24) * .24, rx - 60, G - 6, 8, 50, .4, (220, 215, 210)); c.text('FASTER THAN\nTHE BUS', 1380, 210, 100, _ps, None, col=YEL, anim='slam')
 steps(T(26), T(27), .16, .5); sfx(T(26), 'engine', .7); sfx(_ps, 'whoosh', 1.0); sfx(_ps + .12, 'slam', .8)
 @scene(27, 28, 'cut')
 def s27(c, t):
@@ -314,13 +320,13 @@ def s27(c, t):
     c.text('...', 1690 if t > q else 960, 200, 160, q + .5, None)
 sfx(at(27, 'you', 1) - .1, 'whoosh', .6)
 @scene(28, 29, 'cut')
-def s28(c, t): c.move(U(t, T(28), T(29)), (960, 540, 1.35), (960, 480, 1.55)); c.bg('town', blur=4); c.spr('teen', 4, 960, G + 30, 760, sy=.94 + .06 * pop(t, at(28, 'slow') - .3, .25) if t > at(28, 'slow') - .3 else 1.0); c.text('SLOW BUS.', 960, 190, 100, at(28, 'slow'), None)
+def s28(c, t): c.move(U(t, T(28), T(29)), (960, 540, 1.35), (960, 480, 1.55)); c.bg('town', blur=4); c.act('teenshrug', [(T(28), 0), (T(28) + .25, 1), (at(28, 'just') - .1, 2), (at(28, 'slow') - .3, 3), (at(28, 'slow') - .18, 4), (at(28, 'slow') - .06, 5), (at(28, 'slow') + .5, 6)], 960, G + 30, 760); c.text('SLOW BUS.', 960, 190, 100, at(28, 'slow'), None)
 sfx(at(28, 'slow'), 'pop', .8)
 @scene(29, 30, 'cut')
 def s29(c, t):
     q = at(29, 'he') - .1; c.bg('kitchennight', dark=.0); k = at(29, 'coughs') - .1
-    if t < q: c.move(U(t, T(29), q), (960, 560, 1.12), (960, 560, 1.22)); c.bg('kitchennight'); c.tint = (.9, .8, .7); c.spr('grandpa', 0, 640, G, 680, **c.breathe()); c.spr('teen', 0, 1290, G, 600, **c.breathe()); c.text('HOW WAS\nYOUR DAY?', 560, 140, 58, at(29, 'asks'), None, box=(200, 30, 45)); c.text('NORMAL.', 1370, 230, 70, at(29, 'normal'), None, box=(35, 90, 200))
-    else: c.move(U(t, q, T(30)), (960, 460, 1.5), (960, 430, 1.75)); c.bg('kitchennight', blur=5); c.tint = (.95, .84, .72); c.spr('grandpa', 2 if t < k else 6, 960, G + 60, 860, rot=(1.5 * math.sin(t * 24) if k < t < k + .8 else 0), **c.breathe()); c.text('*COUGH*', 1330, 300, 80, k, None, rot=8)
+    if t < q: c.move(U(t, T(29), q), (960, 560, 1.12), (960, 560, 1.22)); c.bg('kitchennight'); c.tint = (.9, .8, .7); c.spr('grandpa', 0, 640, G, 680, **c.breathe()); c.act('teenshrug', [(T(29), 9), (at(29, 'normal') - .2, 4), (at(29, 'normal') - .05, 5), (at(29, 'you') + .15, 9)], 1290, G, 600); c.text('HOW WAS\nYOUR DAY?', 560, 140, 58, at(29, 'asks'), None, box=(200, 30, 45)); c.text('NORMAL.', 1370, 230, 70, at(29, 'normal'), None, box=(35, 90, 200))
+    else: c.move(U(t, q, T(30)), (960, 460, 1.5), (960, 430, 1.75)); c.bg('kitchennight', blur=5); c.tint = (.95, .84, .72); c.act('gpwrite', [(q, 0), (q + .25, 1), (q + .6, 2), (q + .95, 3), (k - .3, 4), (k, 5), (k + .22, 6), (k + .44, 5), (k + .66, 6), (k + 1.0, 5), (k + 1.5, 7)], 960, G + 60, 860); c.text('*COUGH*', 1330, 300, 80, k, None, rot=8)
 sfx(at(29, 'writes'), 'scribble', .8); sfx(at(29, 'coughs'), 'cough', .8)
 # ================= F. RULES =================
 def rule(c, n, txt, t0, t1=None): c.text(f'RULE {n}', 330, 170, 120, t0, t1, col=YEL, anim='slam'); c.text(txt, 330, 290, 62, t0 + .35, t1)
@@ -355,12 +361,12 @@ def s33(c, t):
         elif k > .8: c.text('OFF', x, y, 40, None, None)
 sfx(T(33) + .2, 'slam', .8); [sfx(at(33, 'never') - .1 + i * .07, 'click', .5) for i in range(14)]
 @scene(34, 35, 'cut')
-def s34(c, t): q = at(34, 'coach') - .1; c.shake(q, 14, .3); c.move(U(t, T(34), T(35)), (960, 500, 1.25), (960, 420, 1.6)); c.bg('kitchenday', blur=5, **KD); c.tint = WARM; c.spr('grandpa', 0, 960, G + 50, 860, **c.breathe()); c.text('STRICT?', 1450, 300, 100, at(34, 'strict'), q); c.text('COACH', 960, 780, 210, q, None, col=YEL, anim='slam')
+def s34(c, t): q = at(34, 'coach') - .1; c.shake(q, 14, .3); c.move(U(t, T(34), T(35)), (960, 500, 1.25), (960, 420, 1.6)); c.bg('kitchenday', blur=5, **KD); c.tint = WARM; c.act('grandpa' if t < q else 'gpwrite', [(T(34), 0)] if t < at(34, 'you', 1) - .1 else [(T(34), 1)] if t < q else [(T(34), 7)], 960, G + 50, 860); c.text('STRICT?', 1450, 300, 100, at(34, 'strict'), q); c.text('COACH', 960, 780, 210, q, None, col=YEL, anim='slam')
 sfx(at(34, 'coach') + .05, 'slam', 1.1)
 # ================= G. YEAR EIGHT =================
 @scene(35, 36, 'whip')
 def s35(c, t):
-    u = U(t, T(35), T(36)); c.move(u, (800, 640, 1.25), (980, 640, 1.3)); c.bg('snowstreet'); c.tint = COLD; c.walk('teenwalk', lerp(640, 1060, u), G - 10, 700, stride=.36); c.fall('snow', 110); yearcard(c, t, T(35), 'YEAR 8', '64 POUNDS')
+    u = U(t, T(35), T(36)); c.move(u, (800, 640, 1.25), (980, 640, 1.3)); c.bg('sidesnow'); c.tint = COLD; c.walk('teenwalk2', lerp(640, 1060, u), G - 10, 700, stride=.36, seq=TW2); c.fall('snow', 110); yearcard(c, t, T(35), 'YEAR 8', '64 POUNDS')
 steps(T(35), T(36), .46, .5, 'snowstep')
 @scene(36, 37, 'cut')
 def s36(c, t):
@@ -383,51 +389,56 @@ _th = at(37, 'floor') - .05
 @scene(37, 38, 'cut')
 def s37(c, t):
     c.shake(_th, 46, .9); c.move(U(t, T(37), T(38)), (900, 620, 1.2), (960, 600, 1.1)); c.bg('kitchennight'); c.tint = (.92, .82, .74); q = U(t, T(37) + .2, _th)
-    c.spr('teen', 2 if t < _th + .7 else 5, 1120, G, 760, flip=False); bx, by = lerp(1000, 800, q), lerp(560, G - 170, q * q) - 160 * math.sin(q * 3.14); c.shadow(600, G - 24, 560 * q + 10); c.fr(sheet('props9').fr[0], bx, by, .6, rot=lerp(20, -90, q)); c.dust(_th, 600, G - 30, 30, 150, 1.0); c.flash(_th, .15, a=.6)
-    if t > _th: c.text('BOOM', 560, 330, 210, _th, None, col=RED, anim='slam', rot=-6)
+    rl = _th - .14; c.act('teenthrow', [(T(37), 0), (T(37) + .3 * (rl - T(37)), 1), (T(37) + .55 * (rl - T(37)), 2), (T(37) + .75 * (rl - T(37)), 3), (rl - .08, 4), (rl, 5), (_th + .12, 6), (_th + .95, 7)], 700, G, 760, snap=.02)
+    q = U(t, rl, _th); c.shadow(1260, G - 14, 520 * q + 10)
+    if t >= rl: c.fr(sheet('props9').fr[0], lerp(960, 1260, q), lerp(600, G - 4, q * q) - (26 * abs(math.sin((t - _th) * 14)) * math.exp(-(t - _th) * 9) if t > _th else 0), .52, rot=lerp(-25, 5, q))
+    c.dust(_th, 1260, G - 20, 30, 150, 1.0); c.flash(_th, .15, a=.6)
+    if t > _th: c.text('BOOM', 1390, 330, 210, _th, None, col=RED, anim='slam', rot=-6)
 sfx(_th, 'boom', 1.4); sfx(_th + .25, 'rattle', .9)
 @scene(38, 39, 'cut')
-def s38(c, t): c.move(U(t, T(38), T(39)), (960, 500, 1.35), (960, 420, 1.8)); c.tremble(2.5); c.bg('kitchennight', blur=5, tint=(1.1, .8, .8)); c.tint = (.98, .82, .76); c.radial(960, 420, .1, 40, 560); c.spr('teen', 1, 960, G + 40, 820, **c.breathe(.012, 9))
+def s38(c, t): c.move(U(t, T(38), T(39)), (960, 500, 1.35), (960, 420, 1.8)); c.tremble(2.5); c.bg('kitchennight', blur=5, tint=(1.1, .8, .8)); c.tint = (.98, .82, .76); c.radial(960, 420, .1, 40, 560); c.act('teenshout', [(T(38), 2), (at(38, 'why') + .1, 3), (at(38, 'have'), 4), (at(38, 'wear') - .05, 2), (at(38, 'stupid') - .05, 5), (at(38, 'thing') + .35, 6)], 960, G + 40, 820, amp=.012, sp=9)
 @scene(39, 40, 'cut')
 def s39(c, t):
     q = at(39, 'then') - .1
     if t < q: c.move(U(t, T(39), q), (960, 520, 1.2), (960, 470, 1.4)); c.bg('kitchennight', dark=.18); c.tint = (.8, .72, .68); c.spr('grandpa', 5, 960, G + 20, 800, **c.breathe(.006, 1.6)); c.fall('mote', 26)
-    else: c.move(U(t, q, T(40)), (960, 430, 1.6), (960, 400, 1.8)); c.bg('kitchennight', blur=6, dark=.1); c.tint = (.88, .78, .7); c.spr('grandpa', 0, 960, G + 60, 880, **c.breathe(.006, 1.6)); c.text('2 MORE YEARS', 960, 780, 96, at(39, 'two'), None, col=YEL)
+    else: c.move(U(t, q, T(40)), (960, 430, 1.6), (960, 400, 1.8)); c.bg('kitchennight', blur=6, dark=.1); c.tint = (.88, .78, .7); c.act('gpheart', [(q, 3), (at(39, 'after') - .1, 4), (at(39, 'new') + .1, 3)], 960, G + 60, 880); c.text('2 MORE YEARS', 1500, 330, 84, at(39, 'two'), None, col=YEL)
 sfx(T(39), 'clock', .6); sfx(at(39, 'two'), 'pop', .5)
 @scene(40, 41, 'cut')
-def s40(c, t): c.move(U(t, T(40), T(41)), (960, 440, 1.5), (960, 400, 1.75)); c.bg('kitchennight', blur=5, dark=.1); c.tint = (.86, .78, .74); c.spr('teen', 7, 960, G + 60, 840, **c.breathe()); c.text('N...', 1290, 300, 110, at(40, 'no') - .1, None, world=False)
+def s40(c, t): c.move(U(t, T(40), T(41)), (960, 440, 1.5), (960, 400, 1.75)); c.bg('kitchennight', blur=5, dark=.1); c.tint = (.86, .78, .74); c.act('teenshout', [(T(40), 0), (at(40, 'about') - .05, 1), (at(40, 'no') - .25, 2)], 960, G + 60, 840); c.text('N...', 1290, 300, 110, at(40, 'no') - .1, None, world=False)
 @scene(41, 42, 'cut')
 def s41(c, t):
     q = at(41, "can't") - .55; k = at(41, 'hands') - .15
     c.move(U(t, T(41), T(42)), (900, 640, 1.1), (900, 640, 1.42)); c.bg('kitchennight', dark=.15); c.tint = (.86, .76, .7)
-    if t < k: i = 0 if t < q else int(t * 7) % 2; c.spr('grandpa2', i, 860 + (2.5 * math.sin(t * 47) if t > q else 0), G + 10, 760)
-    else: c.spr('grandpa2', 2, 860 + 1.2 * math.sin(t * 40), G + 10, 800)
-    c.spr('teen', 0, 1430, G + 10, 700, **c.breathe())
+    be = at(41, 'bends') - .15; pi = at(41, 'pick') - .1
+    c.act('gplift', [(T(41), 0), (be, 1), (pi, 2), (pi + .4, 3), (q, 4), (q + .3, 3), (q + .55, 4), (k - .35, 5), (k, 6), (k + .55, 7)], 900 + (2.5 * math.sin(t * 47) if q < t < k - .35 else 0), G + 10, 780)
+    c.act('teenshout', [(T(41), 1), (q + .2, 6)], 1450, G + 10, 720, flip=False)
 sfx(at(41, "can't") - .5, 'creak', .8)
 @scene(42, 43, 'cut')
-def s42(c, t): c.move(U(t, T(42), T(43)), (1020, 520, 1.9), (1050, 500, 2.4)); c.bg('kitchennight', blur=9, dark=.3); c.tint = (.86, .74, .68); c.spr('grandpa2', 2, 880 + 2.2 * math.sin(t * 38), G + 60, 900); c.fall('mote', 20)
+def s42(c, t): c.move(U(t, T(42), T(43)), (1020, 520, 1.9), (1050, 500, 2.4)); c.bg('kitchennight', blur=9, dark=.3); c.tint = (.86, .74, .68); c.spr('gplift', 7, 990 + 2.2 * math.sin(t * 38), G + 60, 900); c.fall('mote', 20)
 _pk = at(43, 'one') - .1
 @scene(43, 44, 'cut')
 def s43(c, t):
     q = at(43, 'back') - .5
     if t < q:
-        c.move(U(t, T(43), q), (960, 600, 1.15), (960, 540, 1.35)); c.bg('kitchennight'); c.tint = (.95, .84, .75); c.spr('teen', 5 if t < _pk else 6, 960, G + 10, 800, **c.breathe())
+        c.pan = 0; c.move(U(t, T(43), q), (960, 600, 1.15), (960, 540, 1.35)); c.bg('kitchennight'); c.tint = (.95, .84, .75); c.spr('teen', 5 if t < _pk else 6, 960, G + 10, 800, **c.breathe())
         if t < _pk: c.shadow(700, G + 6, 360); c.fr(sheet('props9').fr[0], 700, G - 10, .56)
         c.text('ONE HAND', 1500, 330, 110, _pk + .1, None, col=YEL)
-    else: u = U(t, q, T(44)); c.move(u, (900, 640, 1.25), (1150, 640, 1.25)); c.bg('snowstreet'); c.tint = COLD; c.walk('teenwalk', lerp(760, 1250, u), G - 10, 700, stride=.36); c.fall('snow', 110)
+    else: u = U(t, q, T(44)); c.move(u, (900, 640, 1.25), (1150, 640, 1.25)); c.bg('sidesnow'); c.tint = COLD; c.walk('teenwalk2', lerp(760, 1250, u), G - 10, 700, stride=.36, seq=TW2); c.fall('snow', 110)
 sfx(_pk, 'whoosh', .7); steps(at(43, 'back') - .4, T(44), .46, .5, 'snowstep')
 # ================= H. YEAR TEN =================
 @scene(44, 45, 'whip')
 def s44(c, t):
-    u = U(t, T(44), T(45)); c.move(u, (760, 590, 1.15), (1040, 590, 1.2)); b = .5; ph = t % b; c.oy += 9 * math.exp(-ph * 13) * math.sin(ph * 55); c.bg('hill', tint=(1.04, .96, .9)); c.tint = WARM
-    x = lerp(620, 1180, u); c.walk('adultwalk', x, G - 20, 760, stride=.36); c.dust(math.floor(t / b) * b, x + 40, G - 20, 10, 60, .5); c.fall('leaf', 30); yearcard(c, t, T(44), 'YEAR 10', '80 POUNDS')
+    u = U(t, T(44), T(45)); c.move(u, (760, 590, 1.15), (1040, 590, 1.2)); b = .5; ph = t % b; c.oy += 9 * math.exp(-ph * 13) * math.sin(ph * 55); c.bg('sidehill', tint=(1.04, .96, .9)); c.tint = WARM
+    x = lerp(620, 1180, u); c.walk('adultwalk2', x, G - 20, 760, stride=.36, seq=AW2); c.dust(math.floor(t / b) * b, x + 40, G - 20, 10, 60, .5); c.fall('leaf', 30); yearcard(c, t, T(44), 'YEAR 10', '80 POUNDS')
 steps(T(44), T(45), .5, .9, 'thud')
 _sn = at(45, 'snaps')
 @scene(45, 46, 'cut')
 def s45(c, t):
-    u = U(t, T(45), T(46)); sl = U(t, _sn - .2, _sn + .3); c.move(u, (860, 560, 1.2), (980, 470, 1.6)); c.bg('ditch'); c.tint = SUNSET; x = lerp(640, 860, u); c.walk('adultwalk', x, G - 10, 800, stride=.36)
+    u = U(t, T(45), T(46)); sl = U(t, _sn - .2, _sn + .3); c.move(u, (860, 560, 1.2), (980, 470, 1.6)); c.bg('sideditch'); c.tint = SUNSET; x = lerp(640, 860, u)
+    if t > _sn + .1: c.act('adultsnap', [(_sn, 1), (_sn + .28, 2), (_sn + .62, 3)], x + 60, G - 45, 800)
+    else: c.walk('adultwalk2', x, G - 45, 800, stride=.36, seq=AW2)
     if t > _sn:
-        a, b = c.P(x - 60, G - 700), c.P(x + 40, G - 560); k = U(t, _sn, _sn + .12); cv2.line(c.cv, tuple(map(int, a)), (int(lerp(a[0], b[0], k)), int(lerp(a[1], b[1], k))), (255, 255, 255), 14, cv2.LINE_AA)
+        a, b = c.P(x - 60, G - 700), c.P(x + 40, G - 560); k = U(t, _sn, _sn + .12); t < _sn + .1 and cv2.line(c.cv, tuple(map(int, a)), (int(lerp(a[0], b[0], k)), int(lerp(a[1], b[1], k))), (255, 255, 255), 14, cv2.LINE_AA)
         c.text('SNAP', 1520, 270, 200, _sn, None, col=RED, anim='slam', rot=7); c.flash(_sn, .2)
 sfx(_sn, 'snap', 1.5); steps(T(45), _sn, .5, .7, 'thud')
 _ht = at(46, 'hits')
@@ -445,7 +456,7 @@ sfx(_ht, 'boom', 1.6); sfx(_ht + .2, 'rattle', .7)
 @scene(47, 48, 'cut')
 def s47(c, t):
     c.move(U(t, T(47), T(48)), (960, 520, 1.2), (960, 450, 1.5)); c.bg('ditch', blur=4); c.tint = (1.04, .94, .84); y = G + 10 - 26 * ease(U(t, at(47, 'light') - .2, T(48))) - 8 * math.sin(t * 1.7) * U(t, at(47, 'light'), T(48))
-    c.shadow(960, G + 10, 300); c.glow(960, 560, 620, (255, 235, 190), .3); c.spr('adult', 1, 960, y, 820, shadow=False); c.text('0 LB', 1430, 300, 170, at(47, 'light') - .05, None, col=YEL)
+    c.shadow(960, G + 10, 300); c.glow(960, 560, 620, (255, 235, 190), .3); c.act('adultsnap', [(T(47), 4), (T(47) + .6, 5), (at(47, 'light') - .1, 6), (at(47, 'gravity') - .1, 7), (at(47, 'forgot') - .1, 4)], 960, y, 820, shadow=False); c.text('0 LB', 1430, 300, 170, at(47, 'light') - .05, None, col=YEL)
     for i in range(16): q = (t * .3 + i * .137) % 1; c.glow(560 + i * 53, G - 700 * q, 14, (255, 240, 200), .7 * math.sin(q * 3.14))
 sfx(at(47, 'light'), 'reveal', 1.0)
 _jp = at(48, 'jump') - .05
@@ -453,19 +464,20 @@ _jp = at(48, 'jump') - .05
 def s48(c, t):
     ld = E_(48) + .02
     if t < _jp:
-        u = U(t, T(48), _jp); c.scroll('ditch', 300 + 900 * out3(u), y0=.4) if False else None; c.move(u, (820, 580, 1.1), (1040, 580, 1.1)); c.bg('ditch'); c.tint = SUNSET; x = lerp(480, 1300, out3(u)); c.spr('adult', 2, x, G - 10 - 150 * math.sin(U(t, T(48) + .5, _jp - .1) * 3.14), 640, rot=6)
+        u = U(t, T(48), _jp); c.scroll('ditch', 300 + 900 * out3(u), y0=.4) if False else None; c.move(u, (820, 580, 1.1), (1040, 580, 1.1)); c.bg('ditch'); c.tint = SUNSET; s0_, s1_ = T(48) + .45, _jp - .75; q = U(t, s0_, s1_); x = lerp(480, 1240, q)
+        c.act('adultjump', [(T(48), 0), (s0_ - .2, 1), (s0_, 2), (lerp(s0_, s1_, .35), 4), (lerp(s0_, s1_, .72), 5), (s1_, 6), (s1_ + .3, 7), (_jp - .2, 1)], x, G - 10 - 210 * math.sin(q * math.pi), 660); c.dust(s1_, x, G - 10, 14, 80, .5)
     else:
         q = U(t, _jp, ld); c.shake(ld, 34, .5); yy = 1900 * q * (1 - q) * 1.0; c.cam(960, 540, 1.0); vy = max(0, yy - 330); c.oy += vy * .55; c.bg('ditch' if True else ''); c.tint = SUNSET
-        if t < ld: c.spr('adult', 2, 960, G - yy, 700, rot=-5 + 10 * q); c.text('?!', 1330, 260, 190, _jp + .25, None, col=YEL)
-        else: c.spr('adult', 3, 960, G + 10, 720, sy=.93 + .07 * back(U(t, ld, ld + .25))); c.dust(ld, 960, G, 34, 190, .9)
-sfx(T(48) + .5, 'whoosh', .7); sfx(_jp, 'whoosh', 1.1); sfx(E_(48) + .02, 'boom', .9)
+        if t < ld: c.act('adultjump', [(_jp, 2), (lerp(_jp, ld, .3), 4), (lerp(_jp, ld, .66), 5)], 960, G - yy, 700); c.text('?!', 1330, 260, 190, _jp + .25, None, col=YEL)
+        else: c.act('adultjump', [(ld, 6), (ld + .5, 7)], 960, G + 10, 720); c.dust(ld, 960, G, 34, 190, .9)
+sfx(T(48) + .45, 'whoosh', .7); sfx(_jp - .75, 'thud', .8); sfx(_jp, 'whoosh', 1.1); sfx(E_(48) + .02, 'boom', .9)
 @scene(49, 50, 'cut')
 def s49(c, t): q = at(49, 'scream') - .1; c.shake(q, 20, .7); c.move(U(t, T(49), T(50)), (960, 470, 1.3), (960, 400, 1.7)); c.bg('ditch', blur=5); c.tint = SUNSET; c.spr('crowd', 5, 960, G + 60, 860); c.text('HELP!', 1430, 320, 190, q, None, col=RED, anim='slam', rot=6 + 2 * math.sin(t * 40))
 sfx(at(49, 'scream') - .1, 'scream', .55)
 @scene(50, 51, 'whip')
 def s50(c, t):
     c.move(U(t, T(50), T(51)), (1000, 600, 1.05), (980, 720, 1.5)); c.bg('ditch'); c.tint = SUNSET
-    for i, (n, x, h) in enumerate(((5, 260, 560), (6, 1650, 600), (3, 1800, 540))): c.spr('crowd', n, x, 790, h, flip=x < 900)
+    c.spr('crowd', 5, 260, 790, 560, flip=True); c.act('crowdgasp', [(T(50), 0), (T(50) + .35, 2), (at(50, 'dog') - .1, 3)], 1680, 780, 560, flip=True, sh_w=520)
     d = at(50, 'dog') - .15; car(c, 1500, 890, -2, 470); c.spr('misc18', 3, 960, 915, 720, shadow=False, sx=1 + .012 * math.sin(t * 16)); c.text('!', 850, 640, 150, d, None, col=RED, world=True)
 sfx(at(50, 'rolled') - .3, 'crash', .9); sfx(at(50, 'dog'), 'pop', .8)
 @scene(51, 52, 'cut')
@@ -484,7 +496,7 @@ def dogcar(c, u, x=560, dog=True):
     return px
 def liftshot(c, t, u, x=560, dog=True):
     c.bg('ditch', dark=.08); c.tint = SUNSET
-    for i, (n, xx, h) in enumerate(((0, 1530, 480), (3, 1670, 460), (6, 1810, 520))): c.spr('crowd', n, xx, 770, h)
+    c.act('crowdgasp', [(T(52), 1), (at(52, 'heaviest') - .1, 2), (at(52, 'felt'), 3), (T(53), 2), (T(54), 5), (at(54, 'leave'), 6)], 1650, 775, 500, flip=True, sh_w=460)
     return dogcar(c, u, x, dog)
 @scene(52, 53)
 def s52(c, t): c.move(U(t, T(52), T(53)), (960, 600, 1.2), (940, 600, 1.42)); c.tremble(4.5); liftshot(c, t, .2 + .05 * math.sin(t * 9)); c.radial(780, 620, .1, 40, 640)
@@ -492,9 +504,9 @@ sfx(T(52), 'strain', 1.0); sfx(T(52), 'riser2', 1.0)
 _fl = [at(53, "they've") + .1, at(53, 'ready') , at(53, 'three') , at(53, 'fifty') - .1]
 @scene(53, 54)
 def s53(c, t):
-    if t < _fl[0]: c.cam(800, 760, 1.9); c.tremble(5); liftshot(c, t, .22); muscle(c, 660, G - 95, 800, 'legs', T(53)); return
-    i = 0 if t < _fl[1] else 1 if t < _fl[2] else 2 if t < _fl[3] else 3; a = _fl[i]; b = (_fl + [T(54)])[i + 1]; u = U(t, a, b); nm, h, bgn, tn = [('boywalk', 560, 'town', NOON), ('teenwalk', 680, 'hill', WARM), ('teenwalk', 720, 'snowstreet', COLD), ('adultwalk', 800, 'hill', WARM)][i]
-    c.move(u, (860, 620, 1.3), (1000, 620, 1.42)); c.bg(bgn); c.tint = tn; c.walk(nm, lerp(780, 1060, u), G, h, stride=.36); c.flash(a, .14, a=.6); hud(c, t, lerp(1, 3650, U(t, _fl[0], T(54) - .1)))
+    if t < _fl[0]: c.pan = 0; c.cam(800, 760, 1.9); c.tremble(5); liftshot(c, t, .22); muscle(c, 660, G - 95, 800, 'legs', T(53)); return
+    i = 0 if t < _fl[1] else 1 if t < _fl[2] else 2 if t < _fl[3] else 3; a = _fl[i]; b = (_fl + [T(54)])[i + 1]; u = U(t, a, b); nm, h, bgn, tn = [('boywalk', 560, 'sidetown', NOON), ('teenwalk2', 680, 'sidehill', WARM), ('teenwalk2', 720, 'sidesnow', COLD), ('adultwalk2', 800, 'sidehill', WARM)][i]
+    c.move(u, (860, 620, 1.3), (1000, 620, 1.42)); c.bg(bgn); c.tint = tn; c.walk(nm, lerp(780, 1060, u), G, h, stride=.36, seq=[None, TW2, TW2, AW2][i]); c.flash(a, .14, a=.6); hud(c, t, lerp(1, 3650, U(t, _fl[0], T(54) - .1)))
 for _x in _fl: sfx(_x, 'whoosh', .7); sfx(_x, 'thud', .7)
 _lf = at(54, 'leave') - .1; _dg = at(54, 'dog') - .1
 @scene(54, 55)
@@ -510,7 +522,7 @@ def s55(c, t):
     q = at(55, 'but') - .1
     if t < q:
         c.move(U(t, T(55), q), (960, 560, 1.15), (960, 540, 1.3)); c.bg('ditch', blur=3); c.tint = (1.02, .92, .84)
-        for n, x, h in ((2, 380, 740), (0, 640, 700), (5, 900, 700), (3, 1140, 640), (6, 1380, 720), (1, 1600, 650), (4, 1780, 560)): c.spr('crowd', n, x, G + 10, h, **c.breathe(.004, 1.5))
+        c.spr('crowd', 5, 300, G + 10, 700, **c.breathe(.004, 1.5)); c.spr('crowd', 6, 520, G + 10, 720, **c.breathe(.005, 1.7)); c.act('crowdgasp', [(T(55), 6), (T(55) + .45, 5), (at(55, 'staring'), 4)], 960, G + 10, 720, sh_w=640); c.spr('crowd', 1, 1400, G + 10, 650, **c.breathe(.004, 1.9)); c.spr('crowd', 0, 1620, G + 10, 700, **c.breathe(.005, 1.4))
         c.text('...', 960, 160, 170, T(55) + .5, None)
     else: c.move(U(t, q, T(56)), (900, 480, 1.35), (960, 520, 1.6)); c.bg('ditch', blur=3); c.tint = SUNSET; c.spr('adult', 9, 760, G + 30, 840, flip=False, **c.breathe(.006, 1.6)); c.shadow(1330, 905, 420); c.fr(sheet('props9').fr[4], 1330, 915, .72)
 @scene(56, 57, 'cut')
@@ -526,9 +538,9 @@ sfx(at(56, 'thousands') - .5, 'pebbles', 1.3)
 # ================= I. NOTEBOOK =================
 @scene(57, 58, 'cut')
 def s57(c, t):
-    u = U(t, T(57), T(58)); c.move(u, (900, 560, 1.05), (1000, 540, 1.3)); c.bg('kitchennight'); c.tint = (.95, .84, .74); c.spr('grandpa', 3, 1260, G - 10, 760, **c.breathe(.006, 1.6)); q = at(57, 'grandpa') - .1; x = lerp(80, 560, U(t, T(57), q)); 
-    if t < q: c.walk('adultwalk', x, G + 10, 780, stride=.36) if False else c.spr('adult', 6, x, G + 10, 780)
-    else: c.spr('adult', 6, 560, G + 10, 780, **c.breathe(.006, 1.6))
+    u = U(t, T(57), T(58)); c.move(u, (900, 560, 1.05), (1000, 540, 1.3)); c.bg('kitchennight'); c.tint = (.95, .84, .74); c.act('gpheart' if t < at(57, 'notebook') - .1 else 'grandpa', [(T(57), 0), (at(57, 'kitchen'), 1)] if t < at(57, 'notebook') - .1 else [(T(57), 3)], 1260, G - 10, 760); q = at(57, 'grandpa') - .1; x = lerp(80, 560, U(t, T(57), q)); 
+    if t < q: c.walk('adultwalk3', x, G + 10, 780, stride=.36, seq=AW3)
+    else: c.act('adulttalk', [(q, 0)], 560, G + 10, 780)
     c.fall('mote', 22)
 def page(c, t, a, b, ltxt=None, rows=None, t0=None):
     c.move(U(t, a, b), (960, 560, 1.05), (960, 550, 1.2)); c.bg('kitchennight', blur=20, dark=.25); c.glow(960, 400, 900, (255, 200, 120), .25); c.shadow(960, 960, 1000); c.fr(sheet('misc18').fr[7], 960, 960, 2.45); 
@@ -536,10 +548,11 @@ INK, INKR = (48, 44, 84), (186, 28, 40)
 def hand(c, s, x, y, size, t0, col=INK, rot=-1.0): c.text(s, x, y, size, t0, None, col=col, stroke=0, f=F_HAND, anim='fade', world=True, rot=rot)
 @scene(58, 59, 'cut')
 def s58(c, t):
+    if t < T(58) + 1.15: c.move(U(t, T(58), T(58) + 1.2), (960, 500, 1.3), (960, 450, 1.5)); c.bg('kitchennight', blur=5); c.tint = (.95, .84, .74); c.act('adultread', [(T(58), 0), (T(58) + .35, 1), (T(58) + .8, 2)], 960, G + 60, 860); return
     page(c, t, T(58), T(59)); q = at(58, 'numbers') - .2; L = ['Day 1 .......... 1', 'Day 2 .......... 2', 'Day 3 .......... 3', 'Day 365 ..... 365', 'Day 1,095 ... 1,095']; N = ['lost to cousin', 'said it itches', 'beat his cousin!', 'bus driver, ha!', 'school again']
-    for i, s in enumerate(L): hand(c, s, 640, 270 + i * 120, 62, T(58) + .1 + i * .16)
+    for i, s in enumerate(L): hand(c, s, 640, 270 + i * 120, 62, T(58) + 1.15 + i * .1)
     for i, s in enumerate(('he lost', 'he complained', 'he forgot it', 'beat his cousin!', 'third floor. talking!')): hand(c, s, 1270, 270 + i * 120, 62, at(58, 'notes') - .5 + i * .14, INKR)
-sfx(T(58) + .1, 'scribble', .8); sfx(at(58, 'notes') - .5, 'scribble', .8)
+sfx(T(58) + .35, 'scribble', .5); sfx(at(58, 'notes') - .5, 'scribble', .8)
 def memo(c, t, i, day, lines, draw, big=None):
     a, b = T(i), T(i + 1); page(c, t, a, b); hand(c, day, 690, 250, 92, a + .1, INKR)
     for (s, tm), y in zip(lines, range(400, 900, 130)): hand(c, s, 690, y, 62, tm - .1)
@@ -555,17 +568,17 @@ def s62(c, t):
     page(c, t, T(62), T(63)); hand(c, 'Day 3,650', 680, 400, 104, at(62, 'day'), INKR); hand(c, 'Now he knows.', 1240, 520, 86, at(62, 'now'))
 for _i, _w in ((59, 'day'), (59, 'lost'), (59, 'never'), (60, 'day'), (60, 'outran'), (60, 'laughed'), (61, 'day'), (61, 'wanted'), (61, 'came'), (61, 'already'), (62, 'day'), (62, 'now')): sfx(at(_i, _w), 'scribble', .7)
 @scene(63, 64, 'cut')
-def s63(c, t): c.move(U(t, T(63), T(64)), (960, 460, 1.3), (960, 400, 1.6)); c.bg('kitchennight', blur=5); c.tint = (.95, .84, .74); c.spr('adult', 5, 960, G + 60, 860, **c.breathe(.006, 1.6)); c.fall('mote', 22)
+def s63(c, t): c.move(U(t, T(63), T(64)), (960, 460, 1.3), (960, 400, 1.6)); c.bg('kitchennight', blur=5); c.tint = (.95, .84, .74); c.act('adultread', [(T(63), 3), (at(63, 'why') - .1, 5)], 960, G + 60, 860); c.fall('mote', 22)
 @scene(64, 65, 'cut')
 def s64(c, t):
-    q = at(64, 'you', 1) - .15; c.move(U(t, T(64), T(65)), (960, 480, 1.2), (960, 400, 1.62)); c.bg('kitchennight', blur=4, tint=(1.12, 1.0, .88)); c.glow(960, 260, 900, (255, 205, 120), .35); c.tint = (1.02, .92, .8); c.spr('grandpa2', 5 if t < q else 6, 960, G + 60, 860, **c.breathe(.006, 1.6)); c.fall('mote', 34); c.text('80 LB', 1440, 320, 130, at(64, 'eighty') - .1, None, col=YEL)
+    q = at(64, 'you', 1) - .15; c.move(U(t, T(64), T(65)), (960, 480, 1.2), (960, 400, 1.62)); c.bg('kitchennight', blur=4, tint=(1.12, 1.0, .88)); c.glow(960, 260, 900, (255, 205, 120), .35); c.tint = (1.02, .92, .8); c.act('gpheart', [(T(64), 2), (at(64, 'if') - .1, 4), (at(64, 'eighty') - .1, 3), (q, 5), (q + .8, 6), (at(64, 'put') - .1, 7)], 960, G + 60, 860); c.fall('mote', 34); c.text('80 LB', 1440, 320, 130, at(64, 'eighty') - .1, None, col=YEL)
     c.fade(U(t, T(65) - .5, T(65) - .1))
 # ================= J. HONEST PART =================
 @scene(65, 66)
 def s65(c, t):
     q = at(65, 'and') - .1; m = at(65, 'movie') - .1
     if t < q: c.move(U(t, T(65), q), (1000, 600, 1.05), (1000, 600, 1.15)); c.bg('town'); liftman(c, 1.0, 560); c.text('HONEST PART', 1250, 180, 110, at(65, 'honest'), m, col=YEL); c.text('MOVIE VERSION', 1250, 190, 120, m, None, col=RED, anim='slam', rot=-3)
-    else: c.move(U(t, q, T(66)), (960, 560, 1.15), (900, 540, 1.35)); c.bg('town', blur=4); c.spr('boy', 4, 760, G + 10, 700, **c.breathe()); c.text("DON'T LOAD\nKIDS' BAGS", 1370, 270, 92, at(65, "don't"), at(65, 'doctors') - .05, col=RED); c.text('MAX 10-20%', 1370, 260, 130, at(65, 'ten') - .05, None, col=YEL); c.text('OF BODY WEIGHT', 1370, 390, 76, at(65, 'body') - .1, None)
+    else: c.move(U(t, q, T(66)), (960, 560, 1.15), (900, 540, 1.35)); c.bg('town', blur=4); c.act('boyshrug', [(q, 0), (at(65, 'load') - .1, 1), (at(65, 'doctors') - .1, 2), (at(65, 'ten') - .1, 5)], 760, G + 10, 700); c.text("DON'T LOAD\nKIDS' BAGS", 1370, 270, 92, at(65, "don't"), at(65, 'doctors') - .05, col=RED); c.text('MAX 10-20%', 1370, 260, 130, at(65, 'ten') - .05, None, col=YEL); c.text('OF BODY WEIGHT', 1370, 390, 76, at(65, 'body') - .1, None)
     c.fade(1 - U(t, T(65), T(65) + .3))
 sfx(at(65, 'movie'), 'slam', .8); sfx(at(65, 'ten'), 'pop', .8)
 @scene(66, 67, 'cut')
@@ -578,18 +591,18 @@ def s67(c, t):
         k = out3(clamp(m - i))
         if k <= 0: break
         h = int((i + 1) * sy * k); cv2.rectangle(c.cv, (x0 + i * sx, y0 - h), (x0 + (i + 1) * sx - 10, y0), (64, 52, 235), -1); cv2.rectangle(c.cv, (x0 + i * sx, y0 - h), (x0 + (i + 1) * sx - 10, y0), (255, 255, 255), 4)
-    i = min(n - 1, int(m)); f = clamp(m - i); c.walk('boywalk' if i < 3 else 'teenwalk' if i < 7 else 'adultwalk', x0 + min(m, n - .6) * sx + 30, y0 - (i + out3(f)) * sy - 4, [240, 270, 310][0 if i < 3 else 1 if i < 7 else 2], stride=.36, shadow=False)
+    i = min(n - 1, int(m)); f = clamp(m - i); c.walk('boywalk' if i < 3 else 'teenwalk2' if i < 7 else 'adultwalk2', x0 + min(m, n - .6) * sx + 30, y0 - (i + out3(f)) * sy - 4, [240, 270, 310][0 if i < 3 else 1 if i < 7 else 2], stride=.36, shadow=False, seq=None if i < 3 else TW2 if i < 7 else AW2)
     c.text('BODY CATCHES UP', 620, 230, 88, at(67, 'body') - .1, None, col=GRN)
 for _i in range(10): sfx(T(67) + .15 + _i * (T(68) - .4 - T(67)) / 10, 'pebble', .7)
 @scene(68, 69, 'whip')
 def s68(c, t):
-    u = U(t, T(68), T(69)); c.move(u, (900, 620, 1.2), (1060, 620, 1.25)); c.bg('town'); c.walk('teenwalk', lerp(860, 1260, u), G, 740, stride=.36)
+    u = U(t, T(68), T(69)); c.move(u, (900, 620, 1.2), (1060, 620, 1.25)); c.bg('sidetown'); c.walk('teenwalk2', lerp(860, 1260, u), G, 740, stride=.36, seq=TW2)
     for i, (s, w, n) in enumerate((('10 LB', 'ten', 0), ('20 MINUTES', 'twenty', 0), ('3X A WEEK', 'three', 0))): c.text(s, 420, 260 + i * 150, 104, at(68, w, n) - .05, None, col=YEL if i == 0 else WHT)
 steps(T(68), T(69), .46, .4)
 for _w in ('ten', 'twenty', 'three'): sfx(at(68, _w), 'pop', .9)
 @scene(69, 70, 'cut')
 def s69(c, t):
-    u = U(t, T(69), T(70)); x = lerp(900, 1160, u); c.move(u, (900, 760, 1.5), (1090, 760, 1.6)); c.bg('hill', dark=.35); c.tint = (.8, .76, .74); c.walk('adultwalk', x, G + 10, 840, stride=.36); muscle(c, x, G + 10, 840, 'legs', at(69, 'year') - .1)
+    u = U(t, T(69), T(70)); x = lerp(900, 1160, u); c.move(u, (900, 760, 1.5), (1090, 760, 1.6)); c.bg('sidehill', dark=.35); c.tint = (.8, .76, .74); c.walk('adultwalk2', x, G + 10, 840, stride=.36, seq=AW2); muscle(c, x, G + 10, 840, 'legs', at(69, 'year') - .1)
     c.text('+1-2 LB\nEVERY 2 WEEKS', 440, 300, 92, at(69, 'add') - .1, None, col=YEL)
 sfx(at(69, 'add'), 'pop', .9); sfx(at(69, 'legs'), 'reveal', .7)
 @scene(70, 71, 'cut')
@@ -599,13 +612,13 @@ def s70(c, t):
     else: c.move(U(t, q, T(71)), (960, 560, 1.2), (960, 640, 1.6)); c.bg('town', dark=.3); c.shadow(960, 790, 240); c.fr(sheet('props9').fr[1], 960, 800, 1.0); c.text('NOBODY', 960, 220, 130, q, None, col=RED)
 sfx(at(70, 'nobody') - .1, 'low', .6)
 @scene(71, 72, 'cut')
-def s71(c, t): c.move(U(t, T(71), T(72)), (960, 560, 1.1), (1100, 500, 1.4)); c.bg('hill'); c.tint = SUNSET; c.glow(480, 560, 700, (255, 200, 120), .3); c.spr('adult', 8, 760, G, 800, **c.breathe(.006, 1.8)); c.fall('leaf', 40); c.text('SMALL', 1420, 300, 130, at(71, 'small') - .05, None, col=YEL); c.text('REPEAT', 1420, 440, 130, at(71, 'repeat') - .1, None)
+def s71(c, t): c.move(U(t, T(71), T(72)), (960, 560, 1.1), (1100, 500, 1.4)); c.bg('hill'); c.tint = SUNSET; c.glow(480, 560, 700, (255, 200, 120), .3); c.act('adulttalk', [(T(71), 0), (T(71) + .35, 1), (at(71, "don't") - .05, 2), (at(71, 'look', 1) - .1, 1), (at(71, 'small') - .1, 6), (at(71, 'repeat') - .1, 7)], 760, G, 800); c.fall('leaf', 40); c.text('SMALL', 1420, 300, 130, at(71, 'small') - .05, None, col=YEL); c.text('REPEAT', 1420, 440, 130, at(71, 'repeat') - .1, None)
 sfx(at(71, 'small'), 'pop', .8); sfx(at(71, 'repeat'), 'pop', .8)
 _sb = at(72, 'subscribe') - .05
 @scene(72, 73, 'whip')
 def s72(c, t):
     e = E_(72); u = U(t, T(72), DUR); c.move(u, (960, 620, 1.05), (960, 600, 1.12)); c.bg('hill'); c.tint = WARM; c.fall('leaf', 30)
-    x = 960 + 14 * math.sin(t * .4); c.spr('adult', 6, 420, G, 760, **c.breathe()); c.spr('boy', 4, 760, G, 520, rot=1.5 * math.sin(t * 6), **c.breathe()); c.text("WHAT'S YOUR\nPEBBLE?", 1330, 250, 120, at(72, "what's"), _sb + 1.6, col=YEL)
+    x = 960 + 14 * math.sin(t * .4); c.act('adulttalk', [(T(72), 1), (at(72, "what's") - .1, 7), (_sb - .1, 1), (at(72, 'one') - .1, 3), (at(72, 'time') + .2, 2), (at(72, 'feel') - .3, 6), (E_(72) + .5, 0)], 420, G, 760); c.act('boycheer', [(T(72), 0), (T(72) + .3, 1)] + loop(T(72) + .5, _sb - .3, [2, 3], .2) + [(_sb - .15, 4), (_sb, 5), (_sb + .35, 6), (_sb + .6, 7)] + loop(E_(72) + .3, DUR, [2, 3], .22), 760, G - (90 * math.sin(U(t, _sb, _sb + .35) * math.pi)), 520); c.text("WHAT'S YOUR\nPEBBLE?", 1330, 250, 120, at(72, "what's"), _sb + 1.6, col=YEL)
     if t > _sb:
         k = back(U(t, _sb, _sb + .3)); y = 600 if t < e + .5 else lerp(600, 780, ease(U(t, e + .5, e + 1))); land = at(72, 'feel') - .1; sq = 1 - .07 * math.exp(-max(0, t - land) * 9) * (t > land); c.text('SUBSCRIBE', 1330, y, 104, _sb, None, box=(225, 30, 40)); 
         if t > land - .5: yy = lerp(-100, y - 96, U(t, land - .5, land) ** 2); c.fr(sheet('props9').fr[1], 1330, yy + 20, .5, world=False); c.text('+1', 1520, y - 120, 80, land, None, col=GRN)
@@ -613,8 +626,14 @@ sfx(at(72, "what's"), 'pop', .8); sfx(_sb, 'pop', 1.0); sfx(at(72, 'feel') - .1,
 
 # ---------- frame ----------
 SC.sort(key=lambda s: s[0]); CH = chunk(WORDS)
+# walking scenes: name -> (seconds per two steps, background speed px/s, stop time or None, where in the scene the background sits in its own place 0..1)
+_u = lambda a, b, k: lerp(T(a), T(b), k)
+WALKS = dict(s0=(.84, 300, None, .5), s2=(.8, 200, at(2, 'school') - .25, 1), s9=(.64, 330, None, .5), s12=(.72, 360, None, .5), s16=(.72, 500, None, .5), s18=(.8, 326, None, .5), s19=(.76, 0, None, .5), s21=(.68, 500, None, .5), s22=(.8, 640, None, .5), s23=(.8, 0, None, .5),
+             s24=(.84, 340, None, .5), s35=(.92, 428, None, .5), s43=(.92, 300, None, .5), s44=(1.0, 440, None, .5), s45=(1.0, 490, at(45, 'snaps'), 1), s53=(.8, 350, None, .5), s57=(.84, 0, None, .5), s67=(.7, 0, None, .5), s68=(.92, 510, None, .5), s69=(1.0, 560, None, .5))
 def draw(c, t):
-    i = max(k for k, s in enumerate(SC) if t >= s[0] - 1e-6); a, b, fn, w = SC[i]; fn(c, t)
+    i = max(k for k, s in enumerate(SC) if t >= s[0] - 1e-6); a, b, fn, w = SC[i]
+    if fn.__name__ in WALKS: cy, v, st, f = WALKS[fn.__name__]; c.cyc = cy; c.pan = v * (min(t, st or b) - lerp(a, st or b, f))
+    fn(c, t); c.pan = 0.
     c.z = 1; c.ox = c.oy = 0; c.tint = (1., 1., 1.)
     if w == 'whip' and t < a + .2:
         k = 1 - (t - a) / .2; n = int(180 * k) | 1; c.cv[:] = cv2.blur(c.cv, (n, 1)); c.flash(a, .12, a=.25)

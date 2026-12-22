@@ -3,3 +3,4 @@
 2. `python3 videos/_story/make_vo_kokoro.py $PWD/videos/18_backpack bm_george 1.04`, затем `tools/es_dub/whisper_words.py vo/vo.wav vo/words.json`.
 3. В папке ролика: `python3 ../_story/audio.py $PWD mix.wav`; `python3 scenes.py full out.mp4` (5 мин на 2 ядрах); ffmpeg mux.
 4. Стоп-кадры: `python3 scenes.py sheet out.jpg 32` (по 2 кадра на фразу) или с моментами времени.
+5. Лёгкая версия для чата: `ffmpeg -i out.mp4 -vf scale=1280:-2 -c:v libx264 -preset slow -crf 26 -c:a aac -b:a 128k -movflags +faststart light.mp4`.

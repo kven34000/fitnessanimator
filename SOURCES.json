@@ -347,6 +347,33 @@
   "covers": {
    "18": "bxmTEHZ5Y2",
    "18b": "YM9LZ48WeC"
+  },
+  "poses_v2": {
+   "gpsew": "yixu6QQPW9",
+   "boyshrug": "3zUKGCaREY",
+   "gpheart": "LwQ8UAUswO",
+   "adultread": "aFpGQKFfSh",
+   "driverlift": "79kfPUbJAL",
+   "teenshrug": "lJHtwHsgv9",
+   "teenshout": "3zUKAr1REY",
+   "teenthrow": "cp6SMxi0eP",
+   "adultjump": "YM9lTEUWeC",
+   "adultsnap": "bxmM1wc5Y2",
+   "gpwrite": "gOqm7JNSXO",
+   "gplift": "0eiUMGBTfW",
+   "teenrun2": "gOqmwCbSXO",
+   "adultwalk2": "xSEBspBjfW",
+   "teenwalk2": "mEVZa7LhJQ",
+   "boywalk2": "huM2fjGvqL",
+   "dogrun": "WDNgXNicXe",
+   "crowdgasp": "lJHt4hjgv9",
+   "boycheer": "lJHt4pogv9",
+   "adulttalk": "9ZsHzd8NYZ",
+   "adultwalk3": "MBZJtE2DCm",
+   "sideditch": "8acibGjIrU",
+   "sidesnow": "p8AyESuehw",
+   "sidetown": "MBZJfbADCm",
+   "sidehill": "1lfdP9lr4r"
   }
  }
 }

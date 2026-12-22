@@ -39,6 +39,7 @@ class Sheet:
             a = im[..., 3] > 100; ys, xs = np.nonzero(a); y1 = ys.max() + 1; h = y1 - ys.min(); hs.append(h)
             if anchor == 'torso': m = (ys > ys.min() + 0.18 * h) & (ys < ys.min() + 0.5 * h); ax = float(np.median(xs[m]))
             elif anchor == 'feet': m = ys > y1 - 0.09 * h; ax = float(xs[m].min() + xs[m].max()) / 2
+            elif anchor == 'right': m = ys > y1 - 0.12 * h; ax = float(xs[m].max()) - 300
             elif anchor == 'heel': m = ys > y1 - 0.07 * h; ax = float(xs[m].min())
             else: ax = im.shape[1] / 2
             s.fr.append(make_fr(im, ax, y1)); i += 1
@@ -72,7 +73,7 @@ def blend(dst, src, x, y, alpha=1.0):
 _bg = {}
 def bgimg(n):
     if n not in _bg:
-        im = cv2.imread(f'{BGD}/{n}.png'); im = cv2.resize(im, (2752, 1548), interpolation=cv2.INTER_AREA) if im.shape[1] != 2752 else im
+        im = cv2.imread(f'{BGD}/{n}.png'); wd = 2752 if im.shape[1] < 2 * im.shape[0] else round(1548 * im.shape[1] / im.shape[0]); im = cv2.resize(im, (wd, 1548), interpolation=cv2.INTER_AREA) if im.shape[1] != wd else im   # panoramas keep their width
         _bg[n] = im
     return _bg[n]
 _vig = None
@@ -89,8 +90,8 @@ def _soft(w, h, col=(0, 0, 0), a=150, blur=0.18):
 _shadow = None
 
 class Ctx:
-    def __init__(s): s.cv = np.zeros((H, W, 3), np.uint8); s.tint = (1., 1., 1.)
-    def begin(s, t): s.t = t; s.cx, s.cy, s.z = 960., 540., 1.; s.ox = s.oy = 0.; s.tint = (1., 1., 1.); s.rot = 0.
+    def __init__(s): s.cv = np.zeros((H, W, 3), np.uint8); s.tint = (1., 1., 1.); s.pan = 0.; s.cyc = None
+    def begin(s, t): s.t = t; s.pan = 0.; s.cyc = None; s.cx, s.cy, s.z = 960., 540., 1.; s.ox = s.oy = 0.; s.tint = (1., 1., 1.); s.rot = 0.
     def cam(s, cx, cy, z):
         s.z = z; hw, hh = W / 2 / z, H / 2 / z
         s.cx = clamp(cx, hw, W - hw) if z >= 1 else 960; s.cy = clamp(cy, hh, H - hh) if z >= 1 else 540
@@ -101,8 +102,8 @@ class Ctx:
     def tremble(s, amp): s.ox += amp * math.sin(s.t * 83); s.oy += amp * math.cos(s.t * 97)
     def P(s, x, y): return (x - s.cx) * s.z + W / 2 + s.ox, (y - s.cy) * s.z + H / 2 + s.oy
     def bg(s, n, tint=None, blur=0, dark=0.0, par=1.0):
-        im = bgimg(n); k = im.shape[1] / W; z = s.z / k
-        cx, cy = lerp(960, s.cx, par), lerp(540, s.cy, par)
+        im = bgimg(n); k = im.shape[0] / H; z = s.z / k
+        cx, cy = lerp(960, s.cx, par) + s.pan, lerp(540, s.cy, par)
         zz = max(z, (1.0 + 30 / 960 if s.ox or s.oy else 1.0) / k) if s.z <= 1.03 else z
         M = np.array([[zz, 0, W / 2 + s.ox - cx * k * zz], [0, zz, H / 2 + s.oy - cy * k * zz]], np.float32)
         if blur:
@@ -150,9 +151,15 @@ class Ctx:
         if _shadow is None: _shadow = make_fr(np.zeros((8, 8, 4), np.uint8)); im = _soft(400, 90); _shadow.mips = [(1.0, im)]; _shadow.ax, _shadow.ay = 200, 45
         s.fr(_shadow, x, y, w / 290, alpha=0.75 * alpha, tint=(1., 1., 1.))
     def walk(s, n, x, y, h, stride=0.62, seq=None, x0=0, **k):
-        """phase follows the distance walked, so the feet do not slide"""
-        nfr = len(sheet(n).fr); seq = seq or list(range(nfr)); u = ((x - x0) / (h * stride * 2)) % 1.0
+        """phase follows the distance walked; with s.cyc (seconds per two steps) it follows the clock and the background pans (s.pan) under the feet"""
+        nfr = len(sheet(n).fr); seq = seq or list(range(nfr)); u = ((s.t / s.cyc) if s.cyc else (x - x0) / (h * stride * 2)) % 1.0
         i = seq[int(u * len(seq)) % len(seq)]; s.spr(n, i, x, y, h, **k); return u
+    def act(s, n, seq, x, y, h, amp=.006, sp=2.2, snap=.035, **k):
+        """pose sequence [(time, frame), ...]: the last pose whose time has come, with a small settle after every change"""
+        i, t0 = seq[0][1], seq[0][0]
+        for a, f in seq:
+            if s.t >= a: i, t0 = f, a
+        q = snap * math.exp(-max(0, s.t - t0) * 16) if t0 != seq[0][0] else 0; b = amp * math.sin(s.t * sp); s.spr(n, i, x, y, h, **{**dict(sy=1 + b - q, sx=1 - .6 * b + .6 * q), **k}); return i
     def breathe(s, amp=0.008, sp=2.6): return dict(sy=1 + amp * math.sin(s.t * sp), sx=1 - amp * 0.6 * math.sin(s.t * sp))
     # --- light / fx ---
     def glow(s, x, y, r, col, a=0.6, world=True):
