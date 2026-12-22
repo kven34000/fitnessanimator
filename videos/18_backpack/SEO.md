@@ -13,15 +13,15 @@ One pebble a day, dropped into your backpack in secret. After ten years it weigh
 
 Chapters:
 0:00 +1 pebble a day
-0:25 Day 1
-0:52 Year 1: 8 pounds
-1:22 Year 3: 24 pounds
-1:55 Year 5: faster than the bus
-2:43 Year 8: ready to quit
-3:21 Year 10: 80 pounds
-4:18 Grandpa's notebook
-5:01 The honest part
-5:21 How to start for real
+0:22 Day 1
+0:44 Year 1: 8 pounds
+1:10 Year 3: 24 pounds
+1:36 Year 5: faster than the bus
+2:16 Year 8: ready to quit
+2:48 Year 10: 80 pounds
+3:35 Grandpa's notebook
+4:10 The honest part
+4:25 How to start for real
 
 The car is the movie version. Real numbers: adults can start rucking with about 10 lb, 20 minutes, 3 times a week, and add a pound or two every two weeks. Kids' school bags should stay under 10-20% of body weight.
 
@@ -40,4 +40,4 @@ what if,what if you trained,what if your backpack got heavier,rucking,progressiv
 ```
 
 ## Upload settings
-Category: Sports. Language: English. Not made for kids. Thumbnail: covers/en/18.jpg (B for the A/B test: covers/en/18b.jpg). End screen: last 9 s.
+Category: Sports. Language: English. Not made for kids. Thumbnail: covers/en/18.jpg (B for the A/B test: covers/en/18b.jpg). End screen: last 6 s.
