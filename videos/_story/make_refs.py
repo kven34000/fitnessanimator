@@ -8,3 +8,5 @@ for v in ('am_michael','am_fenrir','am_puck','am_adam','am_echo','bm_george','am
     x,sr=K.create(T,voice=v,speed=1.08,lang='en-us' if v[0]=='a' else 'en-gb'); sf.write(f'voices/ref_{v}.wav',x,sr)
 for v in ('bm_lewis','am_onyx','am_santa'):
     x,sr=K.create(G,voice=v,speed=.95,lang='en-us' if v[0]=='a' else 'en-gb'); sf.write(f'voices/ref_{v}.wav',x,sr)
+for v, t in (('bf_isabella', "Oh, sit down, dear, and have some tea. I have seen a lot of winters, you know. This one is my favourite, because you came to visit me. Now tell me everything."), ('af_sky', "Hey! Are you coming or not? I told you we would be late! Look, look, I can do it too. Watch me. One, two, three. See? I told you!")):
+    x, sr = K.create(t, voice=v, speed=.92 if v[0] == 'b' else 1.1, lang='en-us' if v[0] == 'a' else 'en-gb'); sf.write(f'voices/ref_{v}.wav', x, sr)

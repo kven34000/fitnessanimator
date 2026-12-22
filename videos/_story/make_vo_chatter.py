@@ -12,6 +12,7 @@ if STAGE == 'gen':
     from chatterbox.tts_turbo import ChatterboxTurboTTS as M
     m = M.from_pretrained('cpu')
     for sp, ref in C['REF'].items():
+        if sp == 'N' and C.get('RECORDED'): continue
         todo = [(i, j, s, k) for i, j, q, s in PARTS if q == sp for k in range(int(sys.argv[4])) if not os.path.exists(f(i, j, k))]
         if not todo: continue
         m.prepare_conditionals(f'{HERE}/voices/ref_{ref}.wav', exaggeration=.6)
