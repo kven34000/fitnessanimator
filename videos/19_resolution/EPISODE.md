@@ -4,3 +4,4 @@
 - Голос: Alistair Ashford, 906 кредитов (создание `Xmn6iKQBfo`), персонажи — Chatterbox, 0. Графика: Relax, 0.
 - Листы: sn_* (Улитка), sf_* (он же через год), sp_* (Спринтер), nb_* (соседи), props19; фоны room19, gym19, nye19, flood19, dawn19, sidespring.
 - Ошибки: у sp_fail/f0 четыре руки, не использовать; текст по центру сверху закрывает лицо, ставить сбоку.
+- Дубляж ES/FR/AR (Piper, 0): `tools/dub/tr/<язык>/19_resolution.txt`, `tools/dub/run_tr.sh`; m4a на Mac `Audio ES|FR|AR/`.

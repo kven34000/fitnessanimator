@@ -11,3 +11,4 @@
 - Расход Magnific: 650 кредитов (голос); листы, маски, фоны, обложка — Relax, 0.
 - Ролик: `~/Documents/Clode/Fitness Animator/Long EN/14 · What If You Trained in Secret for 1 Year.mp4`; обложка `covers/en/14.jpg` (Mac `Covers EN/`), SEO — `SEO.md`.
 - Испанский дубляж: перевод `tools/dub/es_b10.py`, `make_dub.py es 14_secret_year out.wav <длит.>`.
+- Французский и арабский дубляж (23.12.2026, Piper, 0): `tools/dub/tr/<fr|ar>/`, `tools/dub/run_tr.sh`.

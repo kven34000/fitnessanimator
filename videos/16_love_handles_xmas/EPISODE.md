@@ -11,3 +11,4 @@
 - Расход Magnific: 614 кредитов (голос); листы, маски, фоны, обложка — Relax, 0.
 - Ролик: `~/Documents/Clode/Fitness Animator/Long EN/16 · Lose Love Handles by Christmas.mp4`; обложка `covers/en/16.jpg` (Mac `Covers EN/`), SEO — `SEO.md`.
 - Испанский дубляж: перевод `tools/dub/es_b10.py`, `make_dub.py es 16_love_handles_xmas out.wav <длит.>`.
+- Французский и арабский дубляж (23.12.2026, Piper, 0): `tools/dub/tr/<fr|ar>/`, `tools/dub/run_tr.sh`.

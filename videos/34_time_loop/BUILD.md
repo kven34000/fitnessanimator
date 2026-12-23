@@ -1,0 +1,1 @@
+`python3 ../_story/split_narrator.py $PWD n.mp3 takes` → `make_vo_chatter.py $PWD takes mix` → `tools/es_dub/whisper_words.py vo/vo.wav vo/words.json` → `tools/make_story.sh 34_time_loop <папка>`; проверка кадров: `python3 scenes.py sheet out.jpg 60 @0-19`.

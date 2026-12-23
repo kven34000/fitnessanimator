@@ -12,3 +12,4 @@
 - Ролик: `~/Documents/Clode/Fitness Animator/Long EN/11 · Back Not Growing? You're Training It Wrong.mp4`; обложка `covers/en/11.jpg` (Mac `Covers EN/`), SEO — `SEO.md`.
 - Испанский дубляж: перевод `tools/dub/es_b10.py`, `make_dub.py es 11_back_not_growing out.wav <длит.>`.
 - QA: 11 — плашка CONFIDENCE перенесена во фразу 2 (справа), в фразе 1 — HOW YOU FEEL (наезжала на героя).
+- Французский и арабский дубляж (23.12.2026, Piper, 0): `tools/dub/tr/<fr|ar>/`, `tools/dub/run_tr.sh`.

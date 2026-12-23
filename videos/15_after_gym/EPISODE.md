@@ -11,3 +11,4 @@
 - Расход Magnific: 686 кредитов (голос); листы, маски, фоны, обложка — Relax, 0.
 - Ролик: `~/Documents/Clode/Fitness Animator/Long EN/15 · 8 Things After the Gym That Kill Your Gains.mp4`; обложка `covers/en/15.jpg` (Mac `Covers EN/`), SEO — `SEO.md`.
 - Испанский дубляж: перевод `tools/dub/es_b10.py`, `make_dub.py es 15_after_gym out.wav <длит.>`.
+- Французский и арабский дубляж (23.12.2026, Piper, 0): `tools/dub/tr/<fr|ar>/`, `tools/dub/run_tr.sh`.

@@ -11,3 +11,4 @@
 - Расход Magnific: 544 кредитов (голос); листы, маски, фоны, обложка — Relax, 0.
 - Ролик: `~/Documents/Clode/Fitness Animator/Long EN/17 · Why Your Arms Stay Skinny.mp4`; обложка `covers/en/17.jpg` (Mac `Covers EN/`), SEO — `SEO.md`.
 - Испанский дубляж: перевод `tools/dub/es_b10.py`, `make_dub.py es 17_skinny_arms out.wav <длит.>`.
+- Французский и арабский дубляж (23.12.2026, Piper, 0): `tools/dub/tr/<fr|ar>/`, `tools/dub/run_tr.sh`.

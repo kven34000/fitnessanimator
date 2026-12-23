@@ -157,7 +157,7 @@ card(T(23), 'DAY 400', 'YOU KNOW EVERYBODY', 1.7)
 _c = at(23, 'catch') - .05
 @scene(23, 24, 'whip')
 def e23(c, t):
-    b = at(23, 'carl', 1) - .1; c.move(U(t, T(23), T(24)), (960, 580, 1.05), (960, 560, 1.25)); gym(c); carl(c, 0 if t < _c - .1 else 3, 1220, flip=True); mb(c, 1, 620, 800) if t < _c - .1 else me(c, 5, 760, 820); (pr(c, 2, 960, lerp(560, 640, U(t, _c - .1, _c)), 150, rot=60 * U(t, _c - .1, _c)) if t > _c - .1 else None); c.text('CARL', 1220, 150, 100, at(23, 'carl') - .1, _c, col=YEL); c.text('A WIZARD?!', 1330, 330, 90, b, None, col=YEL); c.radial(960, 560, .3) if _c < t < _c + .6 else None
+    b = at(23, 'carl', 1) - .1; c.move(U(t, T(23), T(24)), (960, 580, 1.05), (960, 560, 1.25)); gym(c); carl(c, 0 if t < _c - .1 else 3, 1220, flip=True); mb(c, 1, 620, 800) if t < _c - .1 else me(c, 5, 760, 820); (pr(c, 2, 960, lerp(560, 640, U(t, _c - .1, _c)), 150, rot=60 * U(t, _c - .1, _c)) if t > _c - .1 else None); c.text('CARL', 1600, 420, 100, at(23, 'carl') - .1, _c, col=YEL); c.text('A WIZARD?!', 1330, 330, 90, b, None, col=YEL); c.radial(960, 560, .3) if _c < t < _c + .6 else None
 sfx(at(23, 'carl'), 'pop', .8); sfx(_c, 'snap', 1.2); sfx(at(23, 'wizard'), 'magic', .9)
 @scene(24, 25, 'cut')
 def e24(c, t): q = at(24, 'and', 1) - .1; b = at(24, "you've") - .1; c.move(U(t, T(24), T(25)), (960, 580, 1.05), (960, 600, 1.3)); gym(c, (.72, .74, .9) if t > q else None); c.tint = (.8, .82, .96) if t > q else NOON; [(c.spr('people30', n, x, G - 40, 740)) for n, x in ((1, 200), (4, 470), (5, 1400), (7, 1700))] if t > b else None; me(c, 6, 960, 640); say(c, 'HI! FIRST DAY?', 900, 200, q + .3, None, size=66)
