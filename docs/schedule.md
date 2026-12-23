@@ -1,0 +1,26 @@
+# Расписание NeonFit (17:00 Нью-Йорк = 23:00 Мадрид)
+
+- 2026-12-23: 17 Why Your Arms Stay Skinny
+- 2026-12-25: 21 What If You Trained in Secret for 1 Year to Beat Your Dad?
+- 2026-12-27: 28 What If Your Grandma Was Secretly Training You Your Whole Life?
+- 2026-12-29: 11 Back Not Growing?
+- 2026-12-31: 19 What If You Kept Your New Year's Resolution for a Whole Year?
+- 2027-01-02: 18 What If Your Backpack Got Heavier Every Day for 10 Years?
+- 2027-01-04: 24 What If You Did 1 More Push-Up Every Day for a Year?
+- 2027-01-06: 32 What If You Lifted a Calf Every Day Until It Was a Bull?
+- 2027-01-08: 29 What If Every Phone Unlock Cost You 10 Push-Ups?
+- 2027-01-10: 12 What If You Trained Tendons
+- 2027-01-12: 26 What If You Carried Your Little Brother to School for 10 Years?
+- 2027-01-14: 27 What If the Scariest Guy in School Was Secretly Training You?
+- 2027-01-16: 30 What If You Got $1 for Every Push-Up for 1 Year?
+- 2027-01-18: 34 What If You Were Stuck in the Same Gym Day 1,000 Times?
+- 2027-01-20: 10 Every Body Type
+- 2027-01-22: 20 What If You Raced Your Dog Every Morning for 1 Year?
+- 2027-01-24: 33 What If You Skipped Leg Day for 10 Years and Your Legs Quit?
+- 2027-01-26: 22 What If You Lived on the 100th Floor and the Elevator Broke?
+- 2027-01-28: 37 What If You Failed the Firefighter Test 9 Times?
+- 2027-01-30: 23 What If Your Future Self Came Back to Train You Every Night?
+- 2027-02-01: 36 What If You Pushed Your Broken Car to Work Every Day for 1 Year?
+- 2027-02-03: 31 What If You Walked 3,000 Miles to Say Sorry to Your Friend?
+- 2027-02-05: 35 What If You Had to Swim to School Every Day for 6 Years?
+- 2027-02-07: 25 What If Your Dad Left You a Workout for Every Birthday?

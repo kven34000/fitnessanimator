@@ -14,3 +14,4 @@
 - Платный вариант на будущее: eleven_v4 за весь текст = 1080 кредитов (simulate_cost, 5400 знаков). Не запускался, только с согласия.
 - v4 (22 дек, выбор автора): рассказчик — Alistair Ashford (Magnific 1472, eleven_v4, stability 0.3, creation `KLvdLjakqp`, **986 кредитов**, согласовано до 1 080). Дед, герой, водитель — бесплатные голоса из v3. Текст с тегами: `vo_narrator.py`, нарезка: `_story/split_narrator.py`. 4:54. Старые версии с Mac удалены с согласия автора. На YouTube НЕ загружен.
 - Дубляж ES/FR/AR (Piper, 0): `tools/dub/tr/<язык>/18_backpack.txt`, `tools/dub/run_tr.sh`; m4a на Mac `Audio ES|FR|AR/`.
+- YouTube: https://youtu.be/J3ZGxtJKDvE, выходит 2027-01-02 в 17:00 (Нью-Йорк). Обложка `covers/en/18.jpg`. Мастер 1080p на Mac `Long EN/`.
