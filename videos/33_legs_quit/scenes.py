@@ -84,7 +84,7 @@ sfx(T(8), 'rain:3', .7); sfx(at(8, 'inside'), 'pop', .7)
 def a9(c, t): q = at(9, 'your', 1) - .1; c.move(U(t, T(9), T(10)), (960, 520, 1.2) if t < q else (960, 820, 1.7), (960, 440, 1.5) if t < q else (960, 800, 1.9)); gym(c); big(c, 0, 960, 820); c.text('JEANS: ???', 420, 260, 110, q + .1, None, col=YEL)
 sfx(at(9, 'tight'), 'snap', .8); sfx(at(9, 'your', 1), 'whoosh', .5); sfx(at(9, 'questions'), 'pop', .8)
 def cone(c, x, y, s=1.):   # ice cream
-    P = lambda a, b: tuple(int(v) for v in c.P(x + a * s, y + b * s)); R = lambda r: int(r * s * c.z)
+    P = lambda a, b: tuple(int(v) for v in c.P(x + a * s, y + b * s)); R = lambda r: max(1, int(r * s * c.z))
     for e, cc in ((10, (24, 24, 34)), (0, (110, 170, 224))): cv2.fillPoly(c.cv, [np.array([P(-95 - e, -330), P(95 + e, -330), P(0, e)], np.int32)], cc, cv2.LINE_AA)
     [cv2.line(c.cv, P(-80 + 40 * k, -326), P(-10 + 14 * k, -40), (80, 130, 190), R(6), cv2.LINE_AA) for k in range(4)]
     for (a, b, r), cc in zip(((-85, -420, 120), (85, -420, 120), (0, -545, 135)), ((200, 190, 250), (190, 235, 250), (120, 150, 235))): cv2.circle(c.cv, P(a, b), R(r + 10), (24, 24, 34), -1, cv2.LINE_AA); cv2.circle(c.cv, P(a, b), R(r), cc, -1, cv2.LINE_AA); cv2.circle(c.cv, P(a - 30, b - 40), R(26), (255, 255, 255), -1, cv2.LINE_AA)

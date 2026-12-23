@@ -4,7 +4,7 @@
 #   videos 05+ : videos/<key>/vo/segs.json (exact phrase starts/ends of the Magnific EN voice = video time)
 #   videos 01-04: tools/es_dub/en_segs.json phrases matched to faster-whisper words.json of the final EN video
 # Translations: tools/dub/<lang>_b5.py (D[key]) and tools/dub/<lang>_old.py (D[key]); Spanish 01-04 in tools/es_dub/es_segs.py (ES[key]).
-import sys, os, json, re, io, wave, difflib, subprocess
+import sys, os, glob, json, re, io, wave, difflib, subprocess
 import numpy as np
 from piper import PiperVoice, SynthesisConfig
 ROOT = '/home/claude/fitnessanimator'
@@ -15,6 +15,8 @@ TR = {}
 for f in (f'{ROOT}/tools/dub/{lang}_b5.py', f'{ROOT}/tools/dub/{lang}_b10.py', f'{ROOT}/tools/dub/{lang}_old.py'):
     if os.path.exists(f):
         g = {}; exec(open(f).read(), g); TR.update(g['D'])
+for f in glob.glob(f'{ROOT}/tools/dub/tr/{lang}/*.txt'):   # one phrase per line, videos 10+
+    TR[os.path.basename(f)[:-4]] = [l.strip() for l in open(f, encoding='utf-8') if l.strip()]
 if lang == 'es':
     g = {}; exec(open(f'{ROOT}/tools/es_dub/es_segs.py').read(), g); TR.update(g['ES'])
 LINES = TR[key]

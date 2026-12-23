@@ -144,7 +144,7 @@ def e21(c, t):
 sfx(at(21, 'and'), 'reveal', .7); sfx(at(22, 'teacher'), 'pop', .6); sfx(at(22, 'mailman'), 'pop', .6); sfx(at(22, "nobody's"), 'clock', .7)
 @scene(23, 24, 'cut')
 def e23(c, t):
-    a, b, d, e = at(23, 'mister') - .1, at(23, 'he') - .1, at(23, 'he', 1) - .1, at(23, 'he', 3) - .1; c.move(U(t, T(23), T(24)), (960, 580, 1.15), (960, 660, 1.4)); pk(c); c.spr('people30', 6, 420, G - 40, 660); c.spr('people30', 7, 180, G - 40, 740); mach(c, 1560); c.act('b30act', [(T(23), 0), (a, 2), (d, 1)], 1000, G - 10, 800, amp=.008); c.text('MR BELL', 960, 150, 120, a, b, col=YEL); c.text("DOESN'T COME UP", 960, 150, 90, e, None, col=YEL)
+    a, b, d, e = at(23, 'mister') - .1, at(23, 'he') - .1, at(23, 'he', 1) - .1, at(23, 'he', 3) - .1; c.move(U(t, T(23), T(24)), (960, 580, 1.15), (960, 660, 1.4)); pk(c); c.spr('people30', 6, 420, G - 40, 660); c.spr('people30', 7, 180, G - 40, 740); mach(c, 1560); c.act('b30act', [(T(23), 0), (a, 2), (d, 1)], 1000, G - 10, 800, amp=.008); c.text('MR BELL', 1330, 300, 110, a, b, col=YEL); c.text("DOESN'T COME UP", 960, 150, 90, e, None, col=YEL)
 sfx(at(23, 'mister'), 'pop', .9); sfx(at(23, 'knees'), 'thud', .7); sfx(at(23, 'tries'), 'strain', .5); sfx(at(23, 'he', 3), 'low', .8)
 @scene(24, 25, 'cut')
 def e24(c, t):

@@ -270,13 +270,16 @@ def _part(a):
     ff = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', 'pipe:0', '-c:v', 'libx264',
                            '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-threads', '1', out], stdin=subprocess.PIPE)
     for f in range(f0, f1): c.begin(f / FPS); draw(c, f / FPS); ff.stdin.write(c.cv.tobytes())
-    ff.stdin.close(); ff.wait()
+    ff.stdin.close()
+    if ff.wait(): raise SystemExit(3)
 def render(draw, dur, out, t0=0., workers=2):
     """every worker renders its own chunk to its own file, then the chunks are joined without re-encoding"""
     import subprocess
     from multiprocessing import Process
     a, b = int(t0 * FPS), int(dur * FPS); q = [a + (b - a) * i // workers for i in range(workers + 1)]; tmp = [f'{out}.p{i}.mp4' for i in range(workers)]
     ps = [Process(target=_part, args=((draw, q[i], q[i + 1], tmp[i]),)) for i in range(workers)]
-    [p.start() for p in ps]; [p.join() for p in ps]; open(out + '.txt', 'w').write(''.join(f"file '{p}'\n" for p in tmp))
+    [p.start() for p in ps]; [p.join() for p in ps]
+    if any(p.exitcode for p in ps): raise SystemExit(f'RENDER FAILED: worker exit codes {[p.exitcode for p in ps]}')   # a dead worker used to give a video without its middle
+    open(out + '.txt', 'w').write(''.join(f"file '{p}'\n" for p in tmp))
     subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', out + '.txt', '-c', 'copy', out], check=True)
     for p in tmp + [out + '.txt']: os.remove(p)

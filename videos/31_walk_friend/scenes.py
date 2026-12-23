@@ -91,7 +91,7 @@ _b13 = [at(13, 'three') - .1, at(13, 'a', 1) - .1, at(13, 'a', 2) - .1, at(13, '
 def b13(c, t):
     if t < _b13[3]:
         c.move(U(t, T(13), _b13[3]), (960, 540, 1.05), (960, 540, 1.15)); c.bg('sideohio31', blur=5); [pic(c, *a, rot=3 * math.sin(t * 3 + i)) for i, (a, q) in enumerate(((('props29', 6, 420, 760, 330), _b13[0]), (('props31', 1, 960, 760, 400), _b13[1]), (('props31', 1, 1500, 760, 400), _b13[2]))) if t > q]; [c.text(s, x, 250, 80, q, None, col=col) for s, x, q, col in (('3 BOOKS', 420, _b13[0], WHT), ('A PAN', 960, _b13[1], YEL), ('A 2ND PAN', 1500, _b13[2], YEL))]
-    else: c.move(U(t, _b13[3], T(14)), (960, 560, 1.15), (960, 520, 1.35)); c.bg('sideohio31'); c.tint = WARM; me(c, 1, 700, 790); c.spr('people31', 3, 1260, G - 10, 810, flip=True, **c.breathe()); c.text('?!', 1680, 360, 150, at(13, 'surprised') - .1, None, col=YEL)
+    else: c.move(U(t, _b13[3], T(14)), (960, 560, 1.15), (960, 520, 1.35)); c.bg('sideohio31'); c.tint = WARM; me(c, 1, 620, 760); c.spr('people31', 3, 1080, G - 10, 780, flip=True, **c.breathe()); c.text('?!', 1440, 420, 150, at(13, 'surprised') - .1, None, col=YEL)
 K.ANCH.update(props29='mid'); [sfx(q, 'clank', .8) for q in _b13[:3]]; sfx(at(13, 'surprised'), 'pop', .9)
 _b14 = [T(14) + .7, at(14, 'change') - .1, at(14, 'eat') - .1]
 @scene(14, 15, 'cut', walk=(.95, 290))
