@@ -62,7 +62,7 @@ def synth(text, L):
 def atempo(x, f):
     p = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-filter:a', f'atempo={f:.4f}', '-f', 'f32le', '-'], input=x.tobytes(), capture_output=True)
     return np.frombuffer(p.stdout, np.float32)
-buf = np.zeros(int(total * SR) + 20 * SR, np.float32); log = []; cur = 0.0
+buf = np.zeros(int(total * SR) + 20 * SR, np.float32); log = []; cur = 0.0; LAGS = []
 for i, (s0, s1) in enumerate(seg):
     nxt = seg[i + 1][0] if i + 1 < len(seg) else total - 0.3
     tgt = s1 - s0; room = max(tgt, nxt - s0 - 0.12)
@@ -70,7 +70,7 @@ for i, (s0, s1) in enumerate(seg):
     if d > room: L = max(0.72, room / d * 0.98); x = synth(LINES[i], L); d = len(x) / SR
     elif d < tgt * 0.8: L = min(1.12, tgt / d); x = synth(LINES[i], L); d = len(x) / SR
     if d > room: x = atempo(x, min(MAXT, d / room)); d = len(x) / SR
-    t0 = max(s0, cur + 0.08); cur = t0 + d
+    t0 = max(s0, cur + 0.08); cur = t0 + d; LAGS.append((s0, t0))
     p = int(t0 * SR); x = x[:max(0, len(buf) - p)]; buf[p:p + len(x)] += x
     log.append((i, round(s0, 2), round(tgt, 2), round(room, 2), round(d, 2), round(L, 2)))
 if cur > total - 0.25:
@@ -80,4 +80,5 @@ buf = buf / max(1e-6, np.abs(buf).max()) * 0.9
 with wave.open(out, 'wb') as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((buf * 32767).astype(np.int16).tobytes())
 over = [r for r in log if r[4] > r[3] + 0.02]; print('end', round(cur, 2), 'total', total)
+LAG = [round(b - a, 1) for a, b in LAGS]; print('max lag', max(LAG), 'phrases later than 1.5 s:', sum(x > 1.5 for x in LAG))
 print(lang, key, 'phrases', len(log), 'over', len(over), 'minL', min(r[5] for r in log), 'dur', round(len(buf) / SR, 2))
