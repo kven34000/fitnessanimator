@@ -608,5 +608,51 @@
   "m21more": "9ZsKFI2NYZ",
   "d21more": "P3jbumq42C",
   "props21b": "O6rHCvmynm"
+ },
+ "narrators_28_37": {
+  "voice": "Alistair Ashford (1472), eleven_v4, stability 0.3",
+  "limit_credits": 9200,
+  "approved": "2026-12-23",
+  "total": 9176,
+  "28_grandma": {
+   "creation": "EbXVbU6uuO",
+   "credits": 886
+  },
+  "29_phone_pushups": {
+   "creation": "gOqCOpmSXO",
+   "credits": 874
+  },
+  "30_dollar_pushup": {
+   "creation": "dtz3tSmXSL",
+   "credits": 888
+  },
+  "31_walk_friend": {
+   "creation": "WDNJDkwcXe",
+   "credits": 896
+  },
+  "32_bull": {
+   "creation": "mEVnE47hJQ",
+   "credits": 902
+  },
+  "33_legs_quit": {
+   "creation": "O6rq6mPynm",
+   "credits": 886
+  },
+  "34_time_loop": {
+   "creation": "gOqCOXaSXO",
+   "credits": 938
+  },
+  "35_swim_school": {
+   "creation": "dtz3t7aXSL",
+   "credits": 940
+  },
+  "36_push_car": {
+   "creation": "6AgrAu7iJO",
+   "credits": 950
+  },
+  "37_firefighter": {
+   "creation": "p8A68wgehw",
+   "credits": 1016
+  }
  }
 }
