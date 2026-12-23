@@ -141,7 +141,7 @@ every(T(21), T(22), .52, 'splash', .5); sfx(T(21) + .05, 'slam', .7); sfx(at(21,
 # ================= YEAR 4 =================
 card(T(22), 'YEAR 4', 'THE STOPWATCH', 1.6)
 @scene(22, 23, 'whip')
-def d22(c, t): q = at(22, 'he') - .1; c.move(U(t, T(22), T(23)), (960, 580, 1.05), (960, 600, 1.2)); isl(c); c.spr('people30', 4, 1360, G - 20, 820, flip=True, **c.breathe()); teen(c, 0, lerp(200, 560, U(t, q, T(23)))) if t > q else None; pic(c, 'props37', 0, 1660, 640, 190, rot=6 * math.sin(t * 4)) if at(22, 'stopwatch') - .1 < t < q else None
+def d22(c, t): q = at(22, 'he') - .1; c.move(U(t, T(22), T(23)), (960, 580, 1.05), (960, 600, 1.2)); isl(c); c.spr('people30', 4, 1080, G - 20, 760, flip=True, **c.breathe()); teen(c, 0, lerp(160, 520, U(t, q, T(23)))) if t > q else None; pic(c, 'props37', 0, 1560, 620, 260, rot=6 * math.sin(t * 4)) if at(22, 'stopwatch') - .1 < t < q else None
 K.ANCH.update(props37='mid'); sfx(at(22, 'stopwatch'), 'click', 1.); sfx(at(22, 'out'), 'splash', .8)
 @scene(23, 24, 'cut')
 def d23(c, t): a, b = at(23, 'you', 1) - .1, at(23, 'you', 2) - .1; c.move(U(t, T(23), T(24)), (900, 600, 1.15), (900, 560, 1.35)); isl(c); pr(c, 0, 330, G - 10, 230); teen(c, 0 if t < b else 1, 760); c.spr('people30', 4, 1500, G - 20, 820, flip=True); say(c, 'GOOD MORNING.', 1130, 320, b, None, size=58, col=(200, 140, 20))

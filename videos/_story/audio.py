@@ -168,14 +168,17 @@ else:   # episode 18
     play(pad([45, 57, 64], T(57) - T(55), .08, 700), T(55), 1, 1.); section(T(57), T(65) - .2, 82, WAR, 'love'); section(T(65), S.DUR - 2.4, 124, WAR, 'up'); play(piano(72, 4, .2), S.DUR - 2.4, 1, 1.); play(piano(64, 4, .16), S.DUR - 2.4, 1, 1.); play(piano(48, 4, .2), S.DUR - 2.4, 1, 1.)
 t = ts(2.4); ir = nz(2.4) * np.exp(-t * 2.6); ir = lp(ir, 5200); ir /= np.sqrt((ir ** 2).sum()); rv = fftconvolve(wet, ir)[:N]; music = hp(dry + .8 * rv, 32)
 # ---------- voice + duck ----------
-v, sr = sf.read(os.environ.get('VO_OVERRIDE') or f'{VD}/vo/vo.wav'); v = np.interp(np.arange(int(len(v) * SR / sr)) * sr / SR, np.arange(len(v)), v); v = hp(v, 75); v = v + .22 * bp(v, 2600, 7000); V = np.zeros(N); V[:len(v)] = v[:N]
 def comp(x, th=.22, r=3.): e = np.sqrt(np.maximum(lp(x ** 2, 14, 1), 1e-9)); g = np.where(e > th, (th + (e - th) / r) / e, 1.); return x * g
-V = comp(V / (np.sqrt(np.mean(V[np.abs(V) > .02] ** 2)) + 1e-9) * .2); V = V / np.sqrt(np.mean(V[np.abs(V) > .02] ** 2)) * .24; V = np.tanh(V / .85) * .85   # loudness by level, not by the highest peak
-e = np.repeat([np.sqrt(np.mean(V[i:i + 1024] ** 2)) for i in range(0, N, 1024)], 1024)[:N]; act = np.clip(e / .05, 0, 1); act = lp(np.maximum.reduce([act, np.roll(act, 4000), np.roll(act, -3000)]), 3, 1).clip(0, 1)
-mus = norm(music, .8) * (.62 - .34 * act); fxx = fx * (.62 - .16 * act); rv2 = fftconvolve(fx, ir)[:N] * .10
-mix = V * .88 + mus * 1.6 + fxx * .9 + rv2; w = .5 * 44100 / 1000
-L = mix + .18 * np.roll(rv, 380) * .3; Rr = mix + .18 * np.roll(rv, -380) * .3; st = np.stack([L, Rr], 1); st = np.tanh(st / np.abs(st).max() * 1.25)
-n = int(S.DUR * SR); st = st[:n]; f = int(.8 * SR); st[-f:] *= np.linspace(1, 0, f)[:, None]
-sf.write(OUT + '.raw.wav', st * .8, SR, subtype='PCM_16')
-subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', OUT + '.raw.wav', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=9', '-ar', '48000', OUT], check=True); os.remove(OUT + '.raw.wav')
-for nm, x in (('voice', V * .88), ('music', mus * 1.6), ('fx', fxx * .8)): print(nm, round(20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9), 1), 'dB rms')
+def mixdown(vo, OUT):
+    v, sr = sf.read(vo); v = np.interp(np.arange(int(len(v) * SR / sr)) * sr / SR, np.arange(len(v)), v); v = hp(v, 75); v = v + .22 * bp(v, 2600, 7000); V = np.zeros(N); V[:len(v)] = v[:N]
+    V = comp(V / (np.sqrt(np.mean(V[np.abs(V) > .02] ** 2)) + 1e-9) * .2); V = V / np.sqrt(np.mean(V[np.abs(V) > .02] ** 2)) * .24; V = np.tanh(V / .85) * .85   # loudness by level, not by the highest peak
+    e = np.repeat([np.sqrt(np.mean(V[i:i + 1024] ** 2)) for i in range(0, N, 1024)], 1024)[:N]; act = np.clip(e / .05, 0, 1); act = lp(np.maximum.reduce([act, np.roll(act, 4000), np.roll(act, -3000)]), 3, 1).clip(0, 1)
+    mus = norm(music, .8) * (.62 - .34 * act); fxx = fx * (.62 - .16 * act); rv2 = fftconvolve(fx, ir)[:N] * .10
+    mix = V * .88 + mus * 1.6 + fxx * .9 + rv2; w = .5 * 44100 / 1000
+    L = mix + .18 * np.roll(rv, 380) * .3; Rr = mix + .18 * np.roll(rv, -380) * .3; st = np.stack([L, Rr], 1); st = np.tanh(st / np.abs(st).max() * 1.25)
+    n = int(S.DUR * SR); st = st[:n]; f = int(.8 * SR); st[-f:] *= np.linspace(1, 0, f)[:, None]
+    sf.write(OUT + '.raw.wav', st * .8, SR, subtype='PCM_16')
+    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', OUT + '.raw.wav', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=9', '-ar', '48000', OUT], check=True); os.remove(OUT + '.raw.wav')
+    for nm, x in (('voice', V * .88), ('music', mus * 1.6), ('fx', fxx * .8)): print(nm, round(20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9), 1), 'dB rms')
+# VO_LIST='voice.wav>out.wav|voice2.wav>out2.wav' : dubs, the music and sounds are computed once
+for a in (os.environ.get('VO_LIST') or f"{os.environ.get('VO_OVERRIDE') or VD + '/vo/vo.wav'}>{OUT}").split('|'): mixdown(*a.split('>'))
