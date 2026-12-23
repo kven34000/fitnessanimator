@@ -54,7 +54,7 @@ def mk(n, i=0):
         return norm(lp(o, 4000), .2)
     if n == 'scream': t = ts(.8); f = 1050 + 420 * np.exp(-((t - .18) / .16) ** 2); s = np.sin(2 * np.pi * np.cumsum(f * (1 + .012 * np.sin(t * 60))) / SR); return norm((s + .5 * np.sin(2 * np.pi * np.cumsum(f * 1.5) / SR)) * env(t, .03, .3), .3)
     if n == 'crash': return norm(mk('boom')[:int(1.2 * SR)] * .7 + np.pad(mk('rattle') * 1.6, (0, int(1.2 * SR) - len(mk('rattle')))), .7)
-    if n == 'strain': d = max(1., T(53) - T(52)); t = ts(d); return norm(lp(np.sign(np.sin(2 * np.pi * (44 + 1.5 * np.sin(t * 5)) * t)), 260) * (t / d) ** .7 * (1 + .3 * np.sin(t * 90)), .5)
+    if n == 'strain': d = max(1., T(53) - T(52)) if '18_' in VD else 1.4; t = ts(d); return norm(lp(np.sign(np.sin(2 * np.pi * (44 + 1.5 * np.sin(t * 5)) * t)), 260) * (t / d) ** .7 * (1 + .3 * np.sin(t * 90)), .5)
     if n == 'cough': t = ts(.5); return norm(bp(nz(.5), 350, 1900) * (np.exp(-((t - .06) / .035) ** 2) + .8 * np.exp(-((t - .28) / .04) ** 2)), .3)
     if n == 'drop': return norm(mk('boom') + np.pad(mk('slam') * .7, (0, len(mk('boom')) - len(mk('slam')))), 1.)
     if n.startswith('rain'): d = float(n.split(':')[1]); x = bp(nz(d), 900, 7500) * .5 + lp(nz(d), 500) * .5; t = ts(d); return norm(x * np.minimum(1, t * 3) * np.minimum(1, (d - t) * 3), .16)
@@ -75,6 +75,9 @@ def mk(n, i=0):
     if n == 'knock': t = ts(.16); return norm(swp(t, 420, 160, 40) * np.exp(-t * 34) + .3 * lp(nz(.16), 1800) * np.exp(-t * 60), .5)
     if n == 'thunder': t = ts(3.); return norm(lp(nz(3.), 220) * np.exp(-t * 1.1) * (1 + .5 * np.sin(t * 9)) + .4 * lp(nz(3.), 1500) * np.exp(-t * 7), .8)
     if n == 'magic': t = ts(1.6); return norm(sum(np.sin(2 * np.pi * f * t) * env(np.maximum(t - k * .09, 0), .004, .4) * (t > k * .09) for k, f in enumerate((523, 659, 784, 988, 1175, 1568, 1976))) + .15 * bp(nz(1.6), 2000, 9000) * np.sin(np.pi * t / 1.6), .32)
+    if n == 'mystery': t = ts(2.2); return norm(sum(np.sin(2 * np.pi * f * t + 1.5 * np.sin(2 * np.pi * 4.5 * t) * (.3 + .1 * k)) * env(np.maximum(t - k * .22, 0), .03, .6) * (t > k * .22) for k, f in enumerate((330, 311, 466))), .26)
+    if n in ('love', 'warm'): t = ts(2.4); q = .5 if n == 'warm' else 1.; return norm(sum(np.sin(2 * np.pi * f * q * t) * env(np.maximum(t - k * .11, 0), .02, .75) * (t > k * .11) for k, f in enumerate((523.3, 659.3, 784, 1046.5))), .26)
+    if n == 'sad': t = ts(2.2); return norm(sum(np.sin(2 * np.pi * f * t) * env(np.maximum(t - k * .3, 0), .03, .7) * (t > k * .3) for k, f in enumerate((440, 392, 349))), .22)
     raise KeyError(n)
 def add(b, x, t, g=1.):
     i = int(t * SR); 

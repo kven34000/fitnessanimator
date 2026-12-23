@@ -13,8 +13,8 @@ for s in WhisperModel('small.en', device='cpu', compute_type='int8').transcribe(
 S = [(w, n) for n, (i, j, s) in enumerate(PARTS) for w in nm(s)]; m = {}
 sm = difflib.SequenceMatcher(None, [a for a, _ in S], [w[0] for w in W], autojunk=False); print('match', round(sm.ratio(), 3), 'length', round(len(x) / SR, 1))
 for t, a, b, c, d in sm.get_opcodes():
-    if t == 'equal': m.update({a + k: c + k for k in range(b - a)})
-    else: print(t, [q[0] for q in S[a:b]], [w[0] for w in W[c:d]], 'part', PARTS[S[min(a, len(S) - 1)][1]][:2])
+    if t == 'equal' or (t == 'replace' and b - a == d - c): m.update({a + k: c + k for k in range(b - a)})
+    if t != 'equal': print(t, [q[0] for q in S[a:b]], [w[0] for w in W[c:d]], 'part', PARTS[S[min(a, len(S) - 1)][1]][:2])
 F, Z = [], []
 for n in range(len(PARTS)):
     k = [m[i] for i, (_, p) in enumerate(S) if p == n and i in m]; assert k, PARTS[n]; F.append(W[k[0]][1]); Z.append(W[k[-1]][2])
